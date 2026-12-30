@@ -44,8 +44,9 @@ hfs/
 └── plugins/
     └── pulo-4c-theme/           # 外掛目錄（名稱依實際放置資料夾為準）
         ├── plugin.js            # 外掛資訊、資料夾圖示設定與 /?puloFolderIcon=1 路由
-        ├── client.js            # 四色切換、縮放、拖曳框選、右鍵選單、篩選列與手機防護
-        └── style.css            # 四色系璃窗樣式、磁磚/列表排版與多裝置響應式規則
+        └── public/
+            ├── client.js        # 四色切換、縮放、拖曳框選、右鍵選單、篩選列與手機防護
+            └── style.css        # 四色系璃窗樣式、磁磚/列表排版與多裝置響應
 ```
 
 ---
@@ -81,6 +82,7 @@ hfs/
 └── plugins/
     └── pulo-4c-theme/           # Plugin directory (name may vary by folder)
         ├── plugin.js            # Plugin metadata, folder icon config & /?puloFolderIcon=1 route
-        ├── client.js            # Theme switcher, zoom, drag select, context menu, filter bar & mobile guards
-        └── style.css            # 4-color glass styles, tile/list layout & responsive rules
+        └── public/
+            ├── client.js        # Theme switcher, zoom, drag select, context menu, filter bar & mobile guards
+            └── style.css        # 4-color glass styles, tile/list layo
 ```
