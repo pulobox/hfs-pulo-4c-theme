@@ -1,0 +1,3006 @@
+/**
+ * ============================================================================
+ * PULO THEME FOR HFS 3 — 青霧 琥珀 海藍 冷灰 璃窗介面 Pulo 4c Theme
+ * 統籌構思・UI 體驗規劃・提示詞工程：Pulo (pulobox)
+ * 全新架構操刀・智慧核心與介面精雕：Google Gemini
+ * ============================================================================
+ */
+
+/* ============================================================================
+ * 一、共同視覺區（全平台共用色票、版面骨架、卡片、工具列、彈窗與通知）
+ * ============================================================================ */
+
+/* ===== 1.1 色票變數 ===== */
+:root,
+:root .theme-dark,
+:root .theme-light,
+body,
+body.theme-dark,
+body.theme-light {
+	--bg: rgba(16, 26, 31, 0.72) !important;
+	--text: #e4edf1 !important;
+	--background: #0d161a !important;
+	--background-color: #0d161a !important;
+	--ghost-contrast: rgba(255, 255, 255, 0.03) !important;
+	--faint-contrast: rgba(132, 174, 188, 0.24) !important;
+	--faint-contrast-trans: rgba(132, 174, 188, 0.16) !important;
+	--mild-contrast: rgba(120, 165, 180, 0.26) !important;
+	--comment-contrast: #93a9b2 !important;
+	--good-contrast: #8fa6b0 !important;
+	--grid-contrast: rgba(132, 174, 188, 0.24) !important;
+	--button-bg: rgba(20, 32, 38, 0.84) !important;
+	--button-bg-hover: rgba(34, 54, 64, 0.94) !important;
+	--button-text: #e6eff3 !important;
+	--focus-color: #7cc4dc !important;
+	--separator: "  " !important;
+	--success: rgba(20, 34, 40, 0.92) !important;
+	--warning: rgba(45, 38, 18, 0.92) !important;
+	--link: #e4edf1 !important;
+	--deepprevew: #091013 !important;
+	--card-bg: rgba(15, 18, 21, 0.56) !important;
+	--card-hover-bg: rgba(26, 32, 37, 0.82) !important;
+	--card-radius: 12px !important;
+	--card-border: rgba(132, 174, 188, 0.22) !important;
+	--card-hover-border: rgba(154, 212, 230, 0.55) !important;
+	--accent: #6ab5cf !important;
+	color-scheme: dark !important;
+}
+
+
+/* ===== 1.2 全版基礎容器 ===== */
+html,
+body,
+body.theme-dark,
+body.theme-light {
+	margin: 0 !important;
+	padding: 0 !important;
+	min-height: 100dvh !important;
+	color: var(--text) !important;
+	background-color: #090c0e;
+	background-attachment: fixed !important;
+	font-family: "Segoe UI", poppins, "Microsoft JhengHei", "PingFang TC", sans-serif !important;
+	-webkit-font-smoothing: antialiased !important;
+	-moz-osx-font-smoothing: grayscale !important;
+}
+
+html,
+body,
+#root,
+#root > div,
+#root > div > div {
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+	align-self: stretch !important;
+	box-sizing: border-box !important;
+}
+
+#root,
+#root > div {
+	min-height: 100dvh !important;
+	display: flex !important;
+	flex-direction: column !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	border-top: none !important;
+	border-bottom: none !important;
+}
+
+/* ===== 1.3 頂部單行路徑與工具列＋統計資訊靠右 ===== */
+header,
+header.header,
+body header {
+	display: flex !important;
+	flex-wrap: nowrap !important;
+	align-items: center !important;
+	gap: 0.4em !important;
+	font-size: 14.5px !important;
+	position: fixed !important;
+	top: 0 !important;
+	left: 0 !important;
+	right: 0 !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+	min-height: 33px !important;
+	height: auto !important;
+	max-height: none !important;
+	padding: 0.2em 0.5em !important;
+	margin: 0 !important;
+	z-index: 995 !important;
+	border: 1px solid var(--card-border) !important;
+	border-radius: 0 !important;
+	background: rgba(15, 18, 21, 0.76) !important;
+	backdrop-filter: blur(8px) !important;
+	text-shadow: none !important;
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28) !important;
+	user-select: none !important;
+	-webkit-user-select: none !important;
+	box-sizing: border-box !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+	overflow: visible !important;
+}
+
+header > *,
+header .breadcrumb,
+header #folder-stats {
+	flex-shrink: 0 !important;
+}
+
+header button {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	padding: 0.16em 0.52em !important;
+	font-size: 14.5px !important;
+	line-height: 1.15 !important;
+	min-height: 25px !important;
+	height: auto !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+}
+
+#pulo-view-toggle-btn {
+	order: 998 !important;
+	margin-left: 4px !important;
+	margin-right: 4px !important;
+	flex-shrink: 0 !important;
+}
+
+header #folder-stats,
+#folder-stats.pulo-stats-right {
+	order: 999 !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	float: none !important;
+	margin-left: auto !important;
+	margin-right: 0.1em !important;
+	margin-top: 0 !important;
+	margin-bottom: 0 !important;
+	padding: 0.1em 0.2em !important;
+	white-space: nowrap !important;
+	font-size: 14.5px !important;
+	line-height: 1.25 !important;
+	color: var(--comment-contrast) !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+}
+
+.breadcrumb {
+	padding: 0.1em 0.55em !important;
+	line-height: 1.25 !important;
+	border-radius: 7px !important;
+	color: var(--button-text) !important;
+	background-color: rgba(24, 38, 44, 0.85) !important;
+	border: 1px solid var(--card-border) !important;
+	margin: 1px 3px 1px 0 !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: 0.25em !important;
+	height: 25px !important;
+	min-height: 25px !important;
+	font-size: 14px !important;
+	overflow: hidden !important;
+	white-space: nowrap !important;
+	text-overflow: ellipsis !important;
+	transition: background-color 0.18s ease, border-color 0.18s ease !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+}
+
+.breadcrumb:hover {
+	background-color: var(--button-bg-hover) !important;
+	border-color: var(--card-hover-border) !important;
+	color: #ffffff !important;
+}
+
+/* ===== 1.4 列表外框與目錄容器 ===== */
+.list-wrapper {
+	position: relative !important;
+	z-index: 0 !important;
+	flex: 1 1 auto !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	min-width: 0 !important;
+	min-height: calc(100dvh - 48px) !important;
+	background: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+	border-radius: 0 !important;
+	padding: calc(var(--header-height, 36px) + 2px) 0.6em 4.8em !important;
+	margin: 0 !important;
+	align-self: stretch !important;
+	display: flex !important;
+	flex-direction: column !important;
+	box-sizing: border-box !important;
+}
+
+#filter-bar > span {
+	font-size: 12px !important;
+	color: var(--comment-contrast) !important;
+	padding: 0.1em 0.2em !important;
+}
+
+#filter-bar {
+	display: flex !important;
+	align-items: center !important;
+	gap: 0.65em !important;
+	margin: 0.15em 0 0.55em !important;
+	padding: 0 2px !important;
+	min-height: 1.5em !important;
+	background: transparent !important;
+	background-color: transparent !important;
+	background-image: none !important;
+	border: none !important;
+	box-shadow: none !important;
+}
+
+#filter-bar input {
+	display: inline-block !important;
+	min-height: 28px !important;
+	height: auto !important;
+	opacity: 1 !important;
+	visibility: visible !important;
+	flex-shrink: 0 !important;
+}
+
+ul.dir {
+	flex: 1 !important;
+	padding: 0 !important;
+	overflow: visible !important;
+	margin: 0 !important;
+	width: 100% !important;
+	min-width: 0 !important;
+	max-width: 100% !important;
+	align-self: stretch !important;
+	box-sizing: border-box !important;
+	border-top: none !important;
+	border-bottom: none !important;
+	box-shadow: none !important;
+	font-size: 14px !important;
+	text-shadow: none !important;
+	user-select: none !important;
+	-webkit-user-select: none !important;
+}
+
+/* ===== 1.5 磁磚模式 ===== */
+.tiles-mode {
+	max-width: none !important;
+	--tile-size: 2;
+	--name-lines: 1;
+	--name-line-height: 1.25;
+	--tile-radius: 12px;
+	--tile-radius-inner: 11px;
+	--media-h: calc(3.62 * (2.15rem + 0.54rem * var(--tile-size)));
+	--name-height: calc(10.45em + var(--tile-size) * 1.45em + 1.2em);
+	--tile-width: calc(7.1em + 1.7em * var(--tile-size));
+	--tile-hover-bg: var(--card-hover-bg);
+}
+
+.tiles-mode ul.dir {
+	display: grid !important;
+	grid-template-columns: repeat(auto-fill, minmax(min(var(--tile-width), 100%), 1fr)) !important;
+	grid-auto-rows: var(--name-height) !important;
+	align-items: start !important;
+	gap: 4px !important;
+	overflow-x: clip !important;
+}
+
+.tiles-mode ul.dir li,
+.tiles-mode ul.dir li:nth-of-type(odd),
+.tiles-mode ul.dir li:nth-of-type(even) {
+	text-align: center !important;
+	position: relative !important;
+	display: flex !important;
+	flex-direction: column !important;
+	justify-content: flex-end !important;
+	align-items: center !important;
+	width: 100% !important;
+	height: var(--name-height) !important;
+	min-height: var(--name-height) !important;
+	overflow: hidden !important;
+	padding: 0.3em 0.06em 0.5em !important;
+	border: 1px solid var(--card-border) !important;
+	border-radius: var(--tile-radius) !important;
+	box-sizing: border-box !important;
+	transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease !important;
+	touch-action: manipulation !important;
+}
+
+.tiles-mode ul.dir li .link-wrapper {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: center !important;
+	justify-content: flex-end !important;
+	width: 100% !important;
+	max-height: none !important;
+	overflow: visible !important;
+	-webkit-line-clamp: unset !important;
+	-webkit-box-orient: initial !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: transparent !important;
+}
+
+.tiles-mode ul.dir li .link-wrapper a {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: center !important;
+	justify-content: flex-end !important;
+	width: 100% !important;
+	margin: 0 auto !important;
+	padding: 0 !important;
+	color: var(--text) !important;
+	background: transparent !important;
+	outline: none !important;
+}
+
+.tiles-mode ul.dir li .link-wrapper a > span {
+	overflow: visible !important;
+	box-sizing: border-box !important;
+	max-width: 100% !important;
+}
+
+.tiles-mode ul.dir li .link-wrapper .container-folder {
+	display: none !important;
+}
+
+.tiles-mode ul.dir li .link-wrapper a .icon.icon:not(img) {
+	font-size: clamp(2.65rem, calc((2.85rem + 0.7rem * var(--tile-size)) * 1.6), calc(var(--media-h) * 0.94)) !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	height: var(--media-h) !important;
+	max-height: var(--media-h) !important;
+	line-height: 1 !important;
+	display: flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	margin: 0 auto !important;
+	overflow: hidden !important;
+	box-sizing: border-box !important;
+	color: var(--accent) !important;
+}
+
+.tiles-mode ul.dir li .link-wrapper a .icon.icon:not(img)::before,
+.tiles-mode ul.dir li .link-wrapper a .icon.icon:not(img) * {
+	max-width: 100% !important;
+	max-height: 100% !important;
+	line-height: 1 !important;
+	box-sizing: border-box !important;
+}
+
+.tiles-mode ul.dir li .link-wrapper a img.icon {
+	width: 100% !important;
+	max-width: 100% !important;
+	height: var(--media-h) !important;
+	min-height: var(--media-h) !important;
+	max-height: var(--media-h) !important;
+	object-fit: contain !important;
+	border-radius: 7px !important;
+	box-sizing: border-box !important;
+	display: block !important;
+	top: 0 !important;
+	padding: 0.22em !important;
+	background: transparent !important;
+}
+
+.tiles-mode ul.dir li .link-wrapper a .entry-name {
+	flex: 0 0 auto !important;
+	display: block !important;
+	max-height: calc(1.5 * 1.2em + 0.08em) !important;
+	overflow: hidden !important;
+	white-space: nowrap !important;
+	text-overflow: ellipsis !important;
+	word-break: normal !important;
+	overflow-wrap: normal !important;
+	line-height: 1.2 !important;
+	margin-top: 0.24em !important;
+	padding: 0.01em 0.12em !important;
+	font-size: 12.5px !important;
+	color: var(--text) !important;
+	text-align: center !important;
+	width: 100% !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+}
+
+.tiles-mode ul.dir li .entry-panel {
+	display: flex !important;
+	flex-direction: column !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 0.04em !important;
+	font-size: 11px !important;
+	margin-top: 0.05em !important;
+	padding: 0 0.12em !important;
+	min-height: 1.1em !important;
+	width: 100% !important;
+	float: none !important;
+	background: transparent !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+}
+
+.tiles-mode ul.dir li .entry-details {
+	display: flex !important;
+	flex-wrap: wrap !important;
+	justify-content: center !important;
+	gap: 0 0.35em !important;
+	width: 100% !important;
+	line-height: 1.12 !important;
+	color: var(--comment-contrast) !important;
+	font-size: 11px !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+}
+
+.tiles-mode ul.dir li .entry-ts {
+	display: none !important;
+}
+
+.tiles-mode ul.dir li .entry-panel .entry-comment {
+	width: 100% !important;
+	max-height: 1.3em !important;
+	overflow: hidden !important;
+	white-space: nowrap !important;
+	text-overflow: ellipsis !important;
+	margin: 0 !important;
+	line-height: 1.15 !important;
+	color: var(--comment-contrast) !important;
+}
+
+.tiles-mode ul.dir li input[type=checkbox] {
+	margin: 0 !important;
+	position: absolute !important;
+	top: 8px !important;
+	right: 8px !important;
+	z-index: 1 !important;
+}
+
+.tiles-mode ul.dir li .popup-menu-button,
+.tiles-mode .popup-menu-button {
+	position: absolute !important;
+	top: 6px !important;
+	left: 6px !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 0.24em !important;
+	padding: 0.1em 0.38em !important;
+	min-height: 20px !important;
+	height: auto !important;
+	line-height: 1.15 !important;
+	font-size: 11px !important;
+	border-radius: 5px !important;
+	max-width: calc(100% - 12px) !important;
+	box-sizing: border-box !important;
+	white-space: nowrap !important;
+	overflow: hidden !important;
+}
+
+.tiles-mode ul.dir li .popup-menu-button > *,
+.tiles-mode ul.dir li .popup-menu-button span,
+.tiles-mode .popup-menu-button > *,
+.tiles-mode .popup-menu-button span {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	line-height: 1.15 !important;
+	margin: 0 !important;
+	transform: none !important;
+}
+
+.tiles-mode ul.dir li .popup-menu-button svg,
+.tiles-mode .popup-menu-button svg {
+	width: 11px !important;
+	height: 11px !important;
+	flex-shrink: 0 !important;
+}
+
+/* ===== 1.5.1 磁磚縮圖滿版裁切與貼齊邊緣（保留自訂資料夾圖示原比例） ===== */
+.tiles-mode ul.dir li:has(img.icon:not(.pulo-custom-folder-icon)) {
+	padding: 0 0 0.45em 0 !important;
+	overflow: hidden !important;
+}
+
+.tiles-mode ul.dir li:has(img.icon:not(.pulo-custom-folder-icon)) .link-wrapper,
+.tiles-mode ul.dir li:has(img.icon:not(.pulo-custom-folder-icon)) .link-wrapper a {
+	width: 100% !important;
+	height: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+.tiles-mode ul.dir li .link-wrapper a img.icon:not(.pulo-custom-folder-icon) {
+	width: 100% !important;
+	height: var(--media-h) !important;
+	min-height: var(--media-h) !important;
+	max-height: var(--media-h) !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border-radius: 0 !important;
+	object-fit: cover !important;
+	object-position: center center !important;
+}
+
+.tiles-mode ul.dir li:has(img.icon:not(.pulo-custom-folder-icon)):hover,
+.tiles-mode ul.dir li:has(img.icon:not(.pulo-custom-folder-icon)):focus-within {
+	overflow: visible !important;
+}
+
+
+/* ===== 1.6 列表模式相容與縮放支援 ===== */
+.list-wrapper:not(.tiles-mode) {
+	border-left: none !important;
+	border-right: none !important;
+	border-radius: 0 !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+}
+
+.list-wrapper:not(.tiles-mode) ul.dir {
+	--pulo-list-scale: 1;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+	font-size: 16px !important;
+}
+
+.list-wrapper:not(.tiles-mode) ul.dir li {
+	box-sizing: border-box !important;
+	display: flex !important;
+	flex-direction: row !important;
+	align-items: center !important;
+	justify-content: space-between !important;
+	gap: calc(8px * var(--pulo-list-scale, 1)) !important;
+	height: auto !important;
+	min-height: max(36px, calc(38px * var(--pulo-list-scale, 1))) !important;
+	padding-top: calc(6px * var(--pulo-list-scale, 1)) !important;
+	padding-bottom: calc(6px * var(--pulo-list-scale, 1)) !important;
+	padding-left: calc(5px * var(--pulo-list-scale, 1)) !important;
+	padding-right: calc(8px * var(--pulo-list-scale, 1)) !important;
+	margin-left: 0 !important;
+	background: rgba(18, 29, 34, 0.52) !important;
+	border-bottom: 1px solid rgba(132, 174, 188, 0.14) !important;
+	overflow: visible !important;
+}
+
+.list-wrapper:not(.tiles-mode) ul.dir li:not(.is-folder):has(
+	a[href$=".png" i] img, a[href$=".jpg" i] img, a[href$=".jpeg" i] img, a[href$=".jfif" i] img,
+	a[href$=".webp" i] img, a[href$=".gif" i] img, a[href$=".bmp" i] img, a[href$=".avif" i] img,
+	a[href$=".mp4" i] img, a[href$=".webm" i] img, a[href$=".mov" i] img, a[href$=".m4v" i] img,
+	a[href$=".mkv" i] img, a[href$=".avi" i] img, a[href$=".flv" i] img, a[href$=".wmv" i] img
+) {
+	padding-right: calc(10px * var(--pulo-list-scale, 1)) !important;
+	min-height: calc(54px * var(--pulo-list-scale, 1)) !important;
+}
+
+.list-wrapper:not(.tiles-mode) ul.dir li .link-wrapper {
+	display: inline-flex !important;
+	flex-direction: row !important;
+	flex-wrap: nowrap !important;
+	align-items: center !important;
+	justify-content: flex-start !important;
+	flex: 0 1 auto !important;
+	min-width: 0 !important;
+	max-width: none !important;
+	padding-left: 0 !important;
+	margin-left: 0 !important;
+	overflow: visible !important;
+	order: 1 !important;
+}
+
+.list-wrapper:not(.tiles-mode) ul.dir li .link-wrapper a {
+	display: inline-flex !important;
+	align-items: center !important;
+	gap: calc(8px * var(--pulo-list-scale, 1)) !important;
+	min-width: 0 !important;
+	padding-left: 0 !important;
+	margin-left: 0 !important;
+	overflow: visible !important;
+}
+
+.list-wrapper:not(.tiles-mode) ul.dir li .link-wrapper a > span:has(img),
+.list-wrapper:not(.tiles-mode) ul.dir li .link-wrapper a > div:has(img) {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: flex-start !important;
+	width: auto !important;
+	min-width: 0 !important;
+	max-width: none !important;
+	height: auto !important;
+	max-height: none !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	overflow: visible !important;
+	flex-shrink: 0 !important;
+}
+
+.list-wrapper:not(.tiles-mode) ul.dir li .entry-name,
+.list-wrapper:not(.tiles-mode) ul.dir li .entry-comment {
+	font-size: max(15px, calc(18px * var(--pulo-list-scale, 1))) !important;
+	line-height: 1.45 !important;
+	padding-top: 1px !important;
+	padding-bottom: 2px !important;
+	overflow: visible !important;
+}
+
+.list-wrapper:not(.tiles-mode) ul.dir li .link-wrapper a .entry-name {
+	margin-left: 0 !important;
+	padding-left: 0 !important;
+}
+
+.list-wrapper:not(.tiles-mode) ul.dir li .entry-details,
+.list-wrapper:not(.tiles-mode) ul.dir li .entry-ts,
+.list-wrapper:not(.tiles-mode) ul.dir li .entry-panel,
+.list-wrapper:not(.tiles-mode) ul.dir li .entry-details * {
+	font-size: max(13.5px, calc(15.5px * var(--pulo-list-scale, 1))) !important;
+	line-height: 1.35 !important;
+}
+
+.list-wrapper:not(.tiles-mode) ul.dir li > .entry-details,
+.list-wrapper:not(.tiles-mode) ul.dir li > .entry-ts,
+.list-wrapper:not(.tiles-mode) ul.dir li > .entry-panel,
+.list-wrapper:not(.tiles-mode) ul.dir li .entry-details,
+.list-wrapper:not(.tiles-mode) ul.dir li .entry-ts {
+	order: 3 !important;
+	margin-left: auto !important;
+	margin-right: 0 !important;
+	padding-right: 0 !important;
+	text-align: right !important;
+	white-space: nowrap !important;
+	flex-shrink: 0 !important;
+}
+
+.list-wrapper:not(.tiles-mode) ul.dir li .icon:not(img),
+.list-wrapper:not(.tiles-mode) ul.dir li .link-wrapper a img.icon:not(.pulo-custom-folder-icon) {
+	width: calc(28px * var(--pulo-list-scale, 1)) !important;
+	min-width: calc(28px * var(--pulo-list-scale, 1)) !important;
+	max-width: calc(30px * var(--pulo-list-scale, 1)) !important;
+	height: calc(28px * var(--pulo-list-scale, 1)) !important;
+	min-height: calc(28px * var(--pulo-list-scale, 1)) !important;
+	max-height: calc(30px * var(--pulo-list-scale, 1)) !important;
+	margin: 0 !important;
+	padding-right: 0 !important;
+	font-size: calc(22px * var(--pulo-list-scale, 1)) !important;
+	object-fit: contain !important;
+	flex-shrink: 0 !important;
+}
+
+.list-wrapper:not(.tiles-mode) ul.dir li:not(.is-folder):has(.link-wrapper a[href*=".exe" i]) .icon:not(img),
+.list-wrapper:not(.tiles-mode) ul.dir li:not(.is-folder):has(.link-wrapper a[href*=".exe" i]) img:not(.pulo-custom-folder-icon),
+.list-wrapper:not(.tiles-mode) ul.dir li:not(.is-folder):has(.link-wrapper a[href*=".exe" i]) svg.icon {
+	width: calc(46px * var(--pulo-list-scale, 1)) !important;
+	min-width: calc(46px * var(--pulo-list-scale, 1)) !important;
+	max-width: calc(52px * var(--pulo-list-scale, 1)) !important;
+	height: calc(46px * var(--pulo-list-scale, 1)) !important;
+	min-height: calc(46px * var(--pulo-list-scale, 1)) !important;
+	max-height: calc(52px * var(--pulo-list-scale, 1)) !important;
+	font-size: calc(38px * var(--pulo-list-scale, 1)) !important;
+	object-fit: contain !important;
+	flex-shrink: 0 !important;
+	transform: scale(1.18) !important;
+	transform-origin: center center !important;
+}
+
+.list-wrapper:not(.tiles-mode) ul.dir li:not(.is-folder) .link-wrapper a:is(
+	[href$=".png" i], [href$=".jpg" i], [href$=".jpeg" i], [href$=".jfif" i],
+	[href$=".webp" i], [href$=".gif" i], [href$=".bmp" i], [href$=".avif" i],
+	[href$=".mp4" i], [href$=".webm" i], [href$=".mov" i], [href$=".m4v" i],
+	[href$=".mkv" i], [href$=".avi" i], [href$=".flv" i], [href$=".wmv" i]
+) img:not(.pulo-custom-folder-icon),
+.list-wrapper:not(.tiles-mode) ul.dir li:not(.is-folder) .link-wrapper a:is(
+	[href$=".png" i], [href$=".jpg" i], [href$=".jpeg" i], [href$=".jfif" i],
+	[href$=".webp" i], [href$=".gif" i], [href$=".bmp" i], [href$=".avif" i],
+	[href$=".mp4" i], [href$=".webm" i], [href$=".mov" i], [href$=".m4v" i],
+	[href$=".mkv" i], [href$=".avi" i], [href$=".flv" i], [href$=".wmv" i]
+) img.icon:not(.pulo-custom-folder-icon) {
+	box-sizing: border-box !important;
+	width: auto !important;
+	min-width: 0 !important;
+	max-width: calc(88px * var(--pulo-list-scale, 1)) !important;
+	height: calc(60px * var(--pulo-list-scale, 1)) !important;
+	min-height: calc(46px * var(--pulo-list-scale, 1)) !important;
+	max-height: calc(60px * var(--pulo-list-scale, 1)) !important;
+	aspect-ratio: auto !important;
+	clip-path: none !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	top: 0 !important;
+	left: 0 !important;
+	transform: none !important;
+	object-fit: contain !important;
+	object-position: left center !important;
+	background: transparent !important;
+	border-radius: 8px !important;
+	flex-shrink: 0 !important;
+	display: block !important;
+}
+
+.list-wrapper:not(.tiles-mode) ul.dir li:hover,
+.list-wrapper:not(.tiles-mode) ul.dir li:focus-within {
+	position: relative !important;
+	z-index: 2 !important;
+	height: auto !important;
+	max-height: calc(100dvh - 52px - env(safe-area-inset-bottom, 0px)) !important;
+	overflow: visible !important;
+	background: rgba(28, 44, 52, 0.92) !important;
+	border-color: var(--card-hover-border) !important;
+	border-bottom-color: var(--card-hover-border) !important;
+	box-shadow:
+		inset 0 1px 0 var(--card-hover-border),
+		inset 0 -1px 0 var(--card-hover-border),
+		0 -1px 0 rgba(154, 212, 230, 0.55),
+		0 1px 0 rgba(154, 212, 230, 0.55) !important;
+}
+
+.list-wrapper:not(.tiles-mode) ul.dir li:hover .entry-name,
+.list-wrapper:not(.tiles-mode) ul.dir li:focus-within .entry-name,
+.list-wrapper:not(.tiles-mode) ul.dir li:hover .entry-comment,
+.list-wrapper:not(.tiles-mode) ul.dir li:focus-within .entry-comment {
+	white-space: normal !important;
+	word-break: break-word !important;
+	overflow-wrap: anywhere !important;
+	max-height: none !important;
+	overflow: visible !important;
+	font-size: max(20px, calc(25px * var(--pulo-list-scale, 1))) !important;
+	line-height: 1.45 !important;
+	color: #ffffff !important;
+}
+
+.list-wrapper:not(.tiles-mode) ul.dir li .popup-menu-button {
+	position: static !important;
+	top: auto !important;
+	left: auto !important;
+	right: auto !important;
+	bottom: auto !important;
+	margin: 0 auto 0 0.6em !important;
+	padding: 0 0.52em !important;
+	min-height: 26px !important;
+	height: 26px !important;
+	line-height: 26px !important;
+	font-size: 13px !important;
+	border-radius: 6px !important;
+	flex-shrink: 0 !important;
+	align-self: center !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 0.32em !important;
+	order: 2 !important;
+	z-index: 3 !important;
+	vertical-align: middle !important;
+}
+
+.list-wrapper:not(.tiles-mode) ul.dir li .popup-menu-button > *,
+.list-wrapper:not(.tiles-mode) ul.dir li .popup-menu-button span {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	height: 100% !important;
+	line-height: 1 !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	transform: none !important;
+	vertical-align: middle !important;
+}
+
+.list-wrapper:not(.tiles-mode) ul.dir li .popup-menu-button svg {
+	width: 13px !important;
+	height: 13px !important;
+}
+
+/* ===== 1.7 底部滿版功能工具列 ===== */
+#menu-bar {
+	position: fixed !important;
+	left: 12px !important;
+	right: 12px !important;
+	bottom: 0px !important;
+	isolation: isolate !important;
+	transform: translateY(0) translateZ(0) !important;
+	will-change: transform !important;
+	width: auto !important;
+	max-width: calc(100vw - 24px) !important;
+	margin: 0 !important;
+	padding: 0.28em 0.55em !important;
+	display: flex !important;
+	flex-direction: row !important;
+	flex-wrap: nowrap !important;
+	justify-content: space-evenly !important;
+	align-items: center !important;
+	gap: 0.42em !important;
+	min-height: 37px !important;
+	height: auto !important;
+	z-index: 2147483647 !important;
+	background: rgba(13, 16, 19, 0.94) !important;
+	border: 1px solid var(--card-border) !important;
+	border-radius: 10px !important;
+	backdrop-filter: none !important;
+	box-sizing: border-box !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+	overflow: visible !important;
+}
+
+#menu-bar > * {
+	flex: 1 1 0 !important;
+	margin: 0 !important;
+	min-width: 0 !important;
+	display: flex !important;
+	align-items: center !important;
+}
+
+#menu-bar button {
+	width: 100% !important;
+	padding: 0.26em 0.5em 0.2em !important;
+	min-height: 30px !important;
+	height: 30px !important;
+	line-height: 1.3 !important;
+	border-radius: 6px !important;
+	background: rgba(20, 33, 39, 0.88) !important;
+	border: 1px solid var(--card-border) !important;
+	color: var(--button-text) !important;
+	font-size: 14.5px !important;
+	font-weight: 600 !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 0.35em !important;
+	white-space: nowrap !important;
+	transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+}
+
+#menu-bar button > * {
+	line-height: 1.3 !important;
+	align-self: center !important;
+	transform: translateY(0.05em) !important;
+}
+
+#menu-bar button svg {
+	display: block !important;
+	flex-shrink: 0 !important;
+}
+
+#menu-bar button:hover {
+	background: var(--button-bg-hover) !important;
+	border-color: var(--card-hover-border) !important;
+	color: #ffffff !important;
+}
+
+.bottom-bar-stack-positioner {
+	z-index: 2147483640 !important;
+	background: transparent !important;
+	background-color: transparent !important;
+	background-image: none !important;
+	border: none !important;
+	box-shadow: none !important;
+}
+
+.bottom-bar-stack-positioner::before,
+.bottom-bar-stack-positioner::after {
+	display: none !important;
+	content: none !important;
+}
+
+/* 1.71 青霧底欄發光邊線 */
+:is(html:not([data-pulo-theme]), html[data-pulo-theme="mist"]) #menu-bar {
+	border-top: 1px solid rgba(154, 212, 230, 0.72) !important;
+	box-shadow: 0 -1px 0 rgba(154, 212, 230, 0.35), 0 -6px 16px rgba(106, 181, 207, 0.16) !important;
+}
+
+:is(html:not([data-pulo-theme]), html[data-pulo-theme="mist"]) #menu-bar button {
+	border-color: rgba(154, 212, 230, 0.55) !important;
+}
+
+
+/* 1.72 剪貼簿列（#clipBar）固定在 #menu-bar 正上方 */
+#clipBar {
+	position: fixed !important;
+	left: 50% !important;
+	right: auto !important;
+	bottom: 52px !important;
+	transform: translateX(-50%) !important;
+	z-index: 2147483642 !important;
+	max-width: calc(100vw - 24px) !important;
+}
+
+@media (max-width: 720px) {
+	#clipBar {
+		bottom: 56px !important;
+		max-width: calc(100vw - 16px) !important;
+	}
+}
+
+/* ===== 1.8 通用按鈕、對話框與遮罩 ===== */
+button {
+	background-color: var(--button-bg) !important;
+	color: var(--button-text) !important;
+	padding: 0.45em 0.9em !important;
+	border-radius: 8px !important;
+	cursor: pointer !important;
+	border: 1px solid var(--card-border) !important;
+	text-shadow: none !important;
+	font-weight: 600 !important;
+}
+
+button:hover {
+	background-color: var(--button-bg-hover) !important;
+	border-color: var(--card-hover-border) !important;
+	color: #ffffff !important;
+}
+
+button[disabled] {
+	color: rgba(147, 169, 178, 0.45) !important;
+	background-color: rgba(18, 29, 34, 0.45) !important;
+	border-color: rgba(132, 174, 188, 0.12) !important;
+}
+
+.dialog-backdrop {
+	position: fixed !important;
+	inset: 0 !important;
+	background: rgba(4, 9, 12, 0.45) !important;
+	display: flex !important;
+	justify-content: center !important;
+	align-items: center !important;
+	z-index: 1000 !important;
+	touch-action: none !important;
+	overscroll-behavior: contain !important;
+}
+
+.dialog-backdrop.file-dialog:has(~ .dialog-backdrop),
+.dialog-backdrop.file-dialog.pulo-dialog-covered {
+	display: none !important;
+}
+
+.dialog {
+	padding: 0.8em 1em !important;
+	border: 1px solid var(--card-hover-border) !important;
+	border-radius: 12px !important;
+	background-color: rgba(14, 24, 29, 0.94) !important;
+	color: var(--text) !important;
+	backdrop-filter: blur(10px) !important;
+	box-sizing: border-box !important;
+	touch-action: auto !important;
+	overscroll-behavior: contain !important;
+}
+
+input:not([type=checkbox], [type=range]),
+select,
+textarea {
+	padding: 0.35em 0.5em !important;
+	border-radius: 8px !important;
+	background: rgba(10, 18, 22, 0.85) !important;
+	border: 1px solid var(--card-border) !important;
+	color: var(--text) !important;
+	box-sizing: border-box !important;
+}
+
+/* ===== 1.9 Spinner 載入轉圈 ===== */
+@keyframes spin {
+	to { transform: rotate(360deg); }
+}
+
+.spinner.emoji-icon,
+ul.dir > .spinner {
+	font-size: 0 !important;
+	color: transparent !important;
+	width: 4rem !important;
+	height: 4rem !important;
+	border: 4px solid var(--faint-contrast) !important;
+	border-top-color: var(--accent) !important;
+	border-radius: 50% !important;
+	box-sizing: border-box !important;
+	animation: spin 0.85s linear infinite !important;
+}
+
+/* ===== 1.10 通知浮卡 ===== */
+.toasts {
+	position: fixed !important;
+	top: 3.4em !important;
+	left: 50% !important;
+	right: auto !important;
+	bottom: auto !important;
+	transform: translateX(-50%) !important;
+	width: fit-content !important;
+	max-width: calc(100vw - 2em) !important;
+	display: flex !important;
+	flex-direction: column !important;
+	gap: 0.45em !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+	z-index: 2147483647 !important;
+	box-sizing: border-box !important;
+}
+
+.toasts .toast,
+.toasts .toast-success,
+.toasts .toast-warning,
+.toasts .toast-error,
+.toasts > div,
+.toast {
+	display: block !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+	min-height: 7.2rem !important;
+	padding-top: 1em !important;
+	padding-bottom: 1em !important;
+	width: fit-content !important;
+	min-width: 12rem !important;
+	max-width: calc(100vw - 2em) !important;
+	margin-left: auto !important;
+	margin-right: auto !important;
+	overflow: hidden !important;
+	overflow-wrap: anywhere !important;
+	box-sizing: border-box !important;
+	border: 1px solid rgba(130, 210, 240, 0.88) !important;
+	border-radius: 14px !important;
+	box-shadow: 0 0 14px rgba(95, 195, 235, 0.35), inset 0 0 0 1px rgba(170, 230, 255, 0.14) !important;
+	cursor: pointer !important;
+}
+
+.toasts .toast :not(svg):not(svg *):not([class*="check"]):not([class*="icon"]):not([class*="anim"]),
+.toast :not(svg):not(svg *):not([class*="check"]):not([class*="icon"]):not([class*="anim"]) {
+	text-align: center !important;
+	justify-content: center !important;
+	align-self: center !important;
+}
+
+.toasts .toast .pulo-toast-gemini-pulo,
+.toast .pulo-toast-gemini-pulo {
+	display: block !important;
+	width: fit-content !important;
+	max-width: 100% !important;
+	margin: 0 auto 0.45em !important;
+	padding: 0.14em 0.65em !important;
+	font-family: Consolas, "Courier New", "Microsoft JhengHei", monospace !important;
+	font-size: 0.85rem !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.08em !important;
+	line-height: 1.3 !important;
+	color: #e6f7ff !important;
+	background: rgba(10, 18, 22, 0.72) !important;
+	border-top: 1px solid rgba(165, 225, 248, 0.75) !important;
+	border-bottom: 1px solid rgba(165, 225, 248, 0.75) !important;
+	border-radius: 6px !important;
+	text-align: center !important;
+	visibility: visible !important;
+	opacity: 1 !important;
+}
+
+/* ===== 1.11 自訂資料夾圖示呈現微調 ===== */
+.tiles-mode ul.dir li .link-wrapper a img.pulo-custom-folder-icon {
+	object-fit: contain !important;
+	padding: 0.28em !important;
+	background: transparent !important;
+}
+
+.tiles-mode ul.dir li .link-wrapper a:has(img.pulo-custom-folder-icon) .icon:not(.pulo-custom-folder-icon),
+.tiles-mode ul.dir li .link-wrapper a:has(img.pulo-custom-folder-icon) img.pulo-custom-folder-icon ~ img.pulo-custom-folder-icon {
+	display: none !important;
+}
+
+.list-wrapper:not(.tiles-mode) ul.dir li img.pulo-custom-folder-icon {
+	width: 2.15em !important;
+	height: 2.15em !important;
+	object-fit: contain !important;
+	flex-shrink: 0 !important;
+}
+
+.list-wrapper:not(.tiles-mode) ul.dir li a:has(img.pulo-custom-folder-icon) .icon:not(.pulo-custom-folder-icon),
+.list-wrapper:not(.tiles-mode) ul.dir li a:has(img.pulo-custom-folder-icon) img.pulo-custom-folder-icon ~ img.pulo-custom-folder-icon {
+	display: none !important;
+}
+
+/* ===== 1.12 隱藏懸浮縮放列 ===== */
+#pulo-tv-zoom-bar,
+.pulo-tv-zoom-bar {
+	display: none !important;
+}
+
+
+/* ============================================================================
+ * 二、桌機端專區（>= 1025px）
+ * ============================================================================ */
+@media (min-width: 1025px) {
+	.tiles-mode {
+		--tile-width: max(64px, calc(7.1em + 1.7em * var(--tile-size)));
+		--media-h: max(40px, calc(3.62 * (2.15rem + 0.54rem * var(--tile-size))));
+		--name-height: max(76px, calc(10.45em + var(--tile-size) * 1.45em + 1.2em));
+	}
+
+	.tiles-mode ul.dir li:hover,
+	.tiles-mode ul.dir li:active,
+	.tiles-mode ul.dir li:focus-within {
+		z-index: 2 !important;
+		height: auto !important;
+		min-height: var(--name-height) !important;
+		max-height: calc(100dvh - 52px - env(safe-area-inset-bottom, 0px)) !important;
+		overflow: visible !important;
+		background: rgba(20, 27, 32, 0.96) !important;
+		border-color: var(--card-hover-border) !important;
+		box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(154, 212, 230, 0.35) !important;
+	}
+
+	.tiles-mode ul.dir li:hover .link-wrapper a .entry-name,
+	.tiles-mode ul.dir li:focus-within .link-wrapper a .entry-name,
+	.tiles-mode ul.dir li.pulo-expanded .link-wrapper a .entry-name {
+		max-height: none !important;
+		overflow: visible !important;
+		white-space: normal !important;
+		word-break: break-word !important;
+		overflow-wrap: anywhere !important;
+		text-overflow: clip !important;
+		text-decoration: none !important;
+		font-size: 15px !important;
+		color: #ffffff !important;
+	}
+}
+
+
+/* ============================================================================
+ * 三、平板端專區（721px～1024px）
+ * ============================================================================ */
+@media (min-width: 721px) and (max-width: 1024px) {
+	html,
+	body,
+	#root,
+	#root > div {
+		max-width: 100vw !important;
+		overflow-x: clip !important;
+	}
+
+	header,
+	header.header,
+	body header {
+		top: 0 !important;
+		font-size: 13.5px !important;
+		padding: 0.22em 0.48em !important;
+		margin: 0 !important;
+		gap: 0.32em !important;
+		min-height: 36px !important;
+		height: auto !important;
+		max-height: none !important;
+		width: 100% !important;
+		max-width: 100% !important;
+		border-radius: 0 !important;
+		flex-wrap: wrap !important;
+		align-items: center !important;
+		z-index: 995 !important;
+	}
+
+	header .breadcrumb,
+	header button {
+		height: 27px !important;
+		min-height: 27px !important;
+		line-height: 1.2 !important;
+		font-size: 13px !important;
+	}
+
+	.list-wrapper {
+		padding: calc(var(--header-height, 36px) + 34px) 0.55em 4.8em !important;
+	}
+
+	.tiles-mode {
+		--tile-width: calc(7.4em + 1.55em * var(--tile-size));
+	}
+
+	.tiles-mode ul.dir {
+		gap: 8px !important;
+	}
+
+	.tiles-mode ul.dir li:hover,
+	.tiles-mode ul.dir li:active,
+	.tiles-mode ul.dir li:focus-within {
+		z-index: 2 !important;
+		height: auto !important;
+		min-height: var(--name-height) !important;
+		max-height: calc(100dvh - 52px - env(safe-area-inset-bottom, 0px)) !important;
+		overflow: visible !important;
+		background: rgba(20, 27, 32, 0.96) !important;
+		border-color: var(--card-hover-border) !important;
+		box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(154, 212, 230, 0.35) !important;
+	}
+
+	.tiles-mode ul.dir li:active .link-wrapper a .entry-name,
+	.tiles-mode ul.dir li:focus-within .link-wrapper a .entry-name,
+	.tiles-mode ul.dir li.pulo-expanded .link-wrapper a .entry-name {
+		max-height: none !important;
+		overflow: visible !important;
+		white-space: normal !important;
+		word-break: break-word !important;
+		overflow-wrap: anywhere !important;
+		text-overflow: clip !important;
+		color: #ffffff !important;
+	}
+
+	#menu-bar {
+		z-index: 2147483647 !important;
+		min-height: 42px !important;
+	}
+
+	#menu-bar button {
+		min-height: 30px !important;
+		font-size: 14px !important;
+	}
+}
+
+
+/* ============================================================================
+ * 四、手機端專區（<= 720px）
+ * ============================================================================ */
+@media (max-width: 720px) {
+	html,
+	body,
+	#root,
+	#root > div {
+		max-width: 100vw !important;
+		overflow-x: clip !important;
+	}
+
+	header,
+	header.header,
+	body header {
+		top: 0 !important;
+		z-index: 1010 !important;
+		font-size: 12px !important;
+		padding: 0.2em 0.4em !important;
+		margin: 0 !important;
+		gap: 0.22em !important;
+		width: 100% !important;
+		max-width: 100% !important;
+		min-height: 36px !important;
+		height: auto !important;
+		border-radius: 0 !important;
+		flex-wrap: wrap !important;
+		align-items: center !important;
+		overflow: visible !important;
+	}
+
+	header button {
+		flex-shrink: 0 !important;
+	}
+
+	header .breadcrumb {
+		flex: 0 1 auto !important;
+		min-width: 22px !important;
+	}
+
+	header .breadcrumb,
+	header button {
+		display: inline-flex !important;
+		height: 28px !important;
+		min-height: 28px !important;
+		line-height: 1 !important;
+		padding: 0 0.38em !important;
+		font-size: 12px !important;
+		margin: 0 2px 0 0 !important;
+		align-items: center !important;
+		justify-content: center !important;
+		align-self: center !important;
+		vertical-align: middle !important;
+	}
+
+	header .breadcrumb > *,
+	header button > * {
+		display: inline-flex !important;
+		align-items: center !important;
+		justify-content: center !important;
+		line-height: 1 !important;
+		vertical-align: middle !important;
+	}
+
+	header .breadcrumb svg,
+	header button svg {
+		width: 14px !important;
+		height: 14px !important;
+		display: block !important;
+	}
+
+	header #folder-stats,
+	#folder-stats.pulo-stats-right {
+		flex-shrink: 0 !important;
+		font-size: 11px !important;
+		margin-left: auto !important;
+	}
+
+	.list-wrapper {
+		max-width: 100vw !important;
+		overflow-x: clip !important;
+		margin-top: 4px !important;
+		padding-top: calc(var(--header-height, 36px) + 2px) !important;
+		padding-bottom: calc(5.6em + env(safe-area-inset-bottom, 0px)) !important;
+	}
+
+	.list-wrapper:not(.tiles-mode) {
+		padding-left: 2px !important;
+		padding-right: 2px !important;
+	}
+
+	.list-wrapper:not(.tiles-mode) ul.dir li {
+		padding-left: calc(6px * var(--pulo-list-scale, 1)) !important;
+		padding-right: calc(6px * var(--pulo-list-scale, 1)) !important;
+		margin-left: 0 !important;
+		gap: calc(7px * var(--pulo-list-scale, 1)) !important;
+	}
+
+	.list-wrapper:not(.tiles-mode) ul.dir li .link-wrapper a {
+		gap: calc(9px * var(--pulo-list-scale, 1)) !important;
+	}
+
+	.list-wrapper:not(.tiles-mode) ul.dir li .popup-menu-button {
+		margin-left: 0.4em !important;
+		padding: 0.08em 0.34em !important;
+		min-height: 20px !important;
+		height: 20px !important;
+		font-size: 11px !important;
+	}
+
+	.list-wrapper:not(.tiles-mode) ul.dir li .popup-menu-button svg {
+		width: 12px !important;
+		height: 12px !important;
+	}
+
+	.tiles-mode {
+		--pulo-tile-effective: max(-5.5, var(--tile-size));
+		--tile-width: clamp(40px, calc(7.1em + 1.7em * var(--pulo-tile-effective)), 100%);
+		--media-h: clamp(26px, calc(3.62 * (2.15rem + 0.54rem * var(--pulo-tile-effective))), 26rem);
+		--name-height: clamp(54px, calc(10.45em + var(--pulo-tile-effective) * 1.45em + 1.2em), 42em);
+	}
+
+	.tiles-mode ul.dir {
+		grid-template-columns: repeat(auto-fill, minmax(var(--tile-width), 1fr)) !important;
+		grid-auto-rows: var(--name-height) !important;
+		gap: 4px 3px !important;
+	}
+
+	.tiles-mode ul.dir li {
+		padding-bottom: 0.7em !important;
+	}
+
+	.tiles-mode ul.dir li:hover,
+	.tiles-mode ul.dir li:active,
+	.tiles-mode ul.dir li:focus-within {
+		z-index: 2 !important;
+		height: auto !important;
+		min-height: var(--name-height) !important;
+		max-height: calc(100dvh - 52px - env(safe-area-inset-bottom, 0px)) !important;
+		overflow: visible !important;
+		background: rgba(20, 27, 32, 0.96) !important;
+		border-color: var(--card-hover-border) !important;
+		box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(154, 212, 230, 0.35) !important;
+	}
+
+	.tiles-mode ul.dir li:active .link-wrapper a .entry-name,
+	.tiles-mode ul.dir li:focus-within .link-wrapper a .entry-name,
+	.tiles-mode ul.dir li.pulo-expanded .link-wrapper a .entry-name {
+		max-height: none !important;
+		overflow: visible !important;
+		white-space: normal !important;
+		word-break: normal !important;
+		overflow-wrap: anywhere !important;
+		text-overflow: clip !important;
+		color: #ffffff !important;
+	}
+
+	/* 依最新手機端手感同步：貼齊 bottom: 0 */
+	#menu-bar {
+		z-index: 2147483647 !important;
+		left: 8px !important;
+		right: 8px !important;
+		bottom: 0 !important;
+		transform: translateY(0px) translateZ(0) !important;
+		width: auto !important;
+		max-width: calc(100vw - 16px) !important;
+		border-radius: 10px !important;
+		border: 1px solid var(--card-border) !important;
+		padding: 0.28em 0.4em !important;
+		min-height: 40px !important;
+	}
+
+	#menu-bar button {
+		min-height: 30px !important;
+		height: 30px !important;
+		font-size: 13.5px !important;
+	}
+}
+
+
+/* ============================================================================
+ * 五、裝置微調、剪貼簿框與單一篩選列
+ * ============================================================================ */
+
+@media (max-width: 720px) {
+	.swal2-popup,
+	.toast,
+	.notification,
+	[class*="toast"],
+	[class*="notify"],
+	[class*="alert-popup"] {
+		zoom: 0.78;
+	}
+}
+
+
+.bottom-bar-stack-positioner,
+.bottom-bar-stack-positioner > div:not(:has(button[title*="剪貼簿"], button[title*="貼上"], [class*="clipboard"])) {
+	background: transparent !important;
+	background-color: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+	padding: 0 !important;
+	min-height: 0 !important;
+}
+
+.bottom-bar-stack-positioner > div:has(button[title*="剪貼簿"], button[title*="貼上"], [class*="clipboard"]),
+[class*="clipboard"]:has(button) {
+	display: flex !important;
+	flex-wrap: wrap !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 8px !important;
+	min-height: 38px !important;
+	height: auto !important;
+	padding: 6px 10px !important;
+	background: var(--button-bg) !important;
+	border: 1px solid var(--card-border) !important;
+	border-radius: 8px !important;
+	opacity: 1 !important;
+	visibility: visible !important;
+	overflow: visible !important;
+}
+
+input[placeholder*="篩選"],
+input[placeholder*="搜尋"] {
+	display: inline-block !important;
+	min-height: 32px !important;
+	height: auto !important;
+	opacity: 1 !important;
+	visibility: visible !important;
+}
+
+.list-wrapper > div:has(#filter-bar),
+.list-wrapper > div:has(input[placeholder*="篩選"]) {
+	background: transparent !important;
+	background-color: transparent !important;
+	background-image: none !important;
+	border: none !important;
+	box-shadow: none !important;
+}
+
+#filter-bar:not(.pulo-selection-filter-active) {
+	display: none !important;
+}
+
+#filter-bar.pulo-selection-filter-active {
+	position: fixed !important;
+	left: 50% !important;
+	right: auto !important;
+	transform: translateX(-50%) !important;
+	z-index: 20 !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 0.65em !important;
+	width: fit-content !important;
+	max-width: calc(100vw - 16px) !important;
+	margin: 0 !important;
+	padding: 6px 12px !important;
+	min-height: 1.5em !important;
+	background: rgba(14, 24, 29, 0.94) !important;
+	background-color: rgba(14, 24, 29, 0.94) !important;
+	border: 1px solid var(--card-hover-border) !important;
+	border-radius: 12px !important;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+	backdrop-filter: blur(10px) !important;
+	box-sizing: border-box !important;
+}
+
+#filter-bar.pulo-selection-filter-active input[type="checkbox"] {
+	margin: 0 !important;
+	flex-shrink: 0 !important;
+}
+
+#filter-bar.pulo-selection-filter-active > *:not(input[type="checkbox"]) {
+	min-width: 0 !important;
+	flex: 0 1 auto !important;
+	width: auto !important;
+	max-width: min(440px, 78vw) !important;
+}
+
+#filter-bar.pulo-selection-filter-active input:not([type="checkbox"]) {
+	display: inline-block !important;
+	min-height: 32px !important;
+	min-width: 0 !important;
+	height: auto !important;
+	width: min(360px, 74vw) !important;
+	max-width: min(420px, 76vw) !important;
+	flex: 0 1 min(360px, 74vw) !important;
+	opacity: 1 !important;
+	visibility: visible !important;
+}
+
+.list-wrapper:has(#filter-bar.pulo-selection-filter-active),
+.list-wrapper.pulo-has-selection-filter {
+	padding-bottom: calc(7em + env(safe-area-inset-bottom, 0px)) !important;
+}
+
+@media (max-width: 720px) {
+	.list-wrapper:has(#filter-bar.pulo-selection-filter-active),
+	.list-wrapper.pulo-has-selection-filter {
+		padding-bottom: calc(6.8em + env(safe-area-inset-bottom, 0px)) !important;
+	}
+	#filter-bar.pulo-selection-filter-active {
+		gap: 0.5em !important;
+	}
+	#filter-bar.pulo-selection-filter-active > *:not(input[type="checkbox"]) {
+		max-width: min(290px, 76vw) !important;
+	}
+	#filter-bar.pulo-selection-filter-active input:not([type="checkbox"]) {
+		width: min(230px, 70vw) !important;
+		max-width: min(270px, 74vw) !important;
+		flex: 0 1 min(230px, 70vw) !important;
+		min-height: 30px !important;
+		font-size: 13.5px !important;
+	}
+}
+
+
+/* ============================================================================
+ * 六、多色系覆寫（青霧 Mist／琥珀 Amber／深海藍綠 Teal／極簡冷灰 Slate）
+ * ============================================================================ */
+
+/* ===== 6.0 青霧（Mist）預設與懸浮 ===== */
+:is(html, html[data-pulo-theme="mist"]) .tiles-mode ul.dir li:not(:hover):not(:focus-within) {
+	background: rgba(12, 16, 20, 0.10) !important;
+}
+
+html:not([data-pulo-theme]) .tiles-mode ul.dir li:hover,
+html:not([data-pulo-theme]) .tiles-mode ul.dir li:focus-within,
+html[data-pulo-theme="mist"] .tiles-mode ul.dir li:hover,
+html[data-pulo-theme="mist"] .tiles-mode ul.dir li:focus-within {
+	background: rgba(34, 62, 74, 0.62) !important;
+	border-color: rgba(154, 212, 230, 0.78) !important;
+	box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(154, 212, 230, 0.28), inset 0 0 10px rgba(106, 181, 207, 0.14) !important;
+}
+
+/* ===== 6.1 琥珀（Amber） ===== */
+html[data-pulo-theme="amber"],
+html[data-pulo-theme="amber"] body {
+	--bg: rgba(46, 27, 8, 0.84) !important;
+	--text: #fff3d6 !important;
+	--background: #241405 !important;
+	--background-color: #241405 !important;
+	--faint-contrast: rgba(245, 158, 11, 0.42) !important;
+	--faint-contrast-trans: rgba(245, 158, 11, 0.22) !important;
+	--mild-contrast: rgba(251, 191, 36, 0.45) !important;
+	--comment-contrast: #eab308 !important;
+	--good-contrast: #fcd34d !important;
+	--grid-contrast: rgba(245, 158, 11, 0.38) !important;
+	--button-bg: rgba(74, 42, 11, 0.92) !important;
+	--button-bg-hover: rgba(112, 65, 16, 0.96) !important;
+	--button-text: #fffbeb !important;
+	--focus-color: #fbbf24 !important;
+	--link: #fde68a !important;
+	--deepprevew: #1a0e03 !important;
+	--card-bg: rgba(42, 24, 7, 0.22) !important;
+	--card-hover-bg: rgba(88, 51, 14, 0.92) !important;
+	--card-border: rgba(245, 158, 11, 0.52) !important;
+	--card-hover-border: rgba(251, 191, 36, 0.9) !important;
+	--accent: #f59e0b !important;
+	background-color: #1c1004 !important;
+}
+
+html[data-pulo-theme="amber"] header,
+html[data-pulo-theme="amber"] header.header,
+html[data-pulo-theme="amber"] body header {
+	background: rgba(52, 30, 9, 0.9) !important;
+}
+
+html[data-pulo-theme="amber"] .breadcrumb {
+	background-color: rgba(78, 45, 12, 0.92) !important;
+}
+
+html[data-pulo-theme="amber"] .list-wrapper:not(.tiles-mode) ul.dir li {
+	background: rgba(52, 30, 9, 0.72) !important;
+}
+
+html[data-pulo-theme="amber"] .list-wrapper:not(.tiles-mode) ul.dir li:hover,
+html[data-pulo-theme="amber"] .list-wrapper:not(.tiles-mode) ul.dir li:focus-within {
+	background: rgba(88, 51, 13, 0.95) !important;
+	border-color: #fbbf24 !important;
+	border-bottom-color: #fbbf24 !important;
+	box-shadow: inset 0 1px 0 #fbbf24, inset 0 -1px 0 #fbbf24, 0 -1px 0 rgba(251, 191, 36, 0.65), 0 1px 0 rgba(251, 191, 36, 0.65) !important;
+}
+
+html[data-pulo-theme="amber"] .dialog {
+	background-color: rgba(42, 24, 7, 0.97) !important;
+}
+
+html[data-pulo-theme="amber"] .tiles-mode ul.dir li:not(:hover):not(:focus-within) {
+	background: rgba(180, 105, 15, 0.10) !important;
+}
+
+html[data-pulo-theme="amber"] .tiles-mode ul.dir li:hover,
+html[data-pulo-theme="amber"] .tiles-mode ul.dir li:focus-within {
+	background: rgba(78, 45, 11, 0.92) !important;
+	border-color: #fbbf24 !important;
+	box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(251, 191, 36, 0.45), inset 0 0 10px rgba(245, 158, 11, 0.22) !important;
+}
+
+html[data-pulo-theme="amber"] button:hover,
+html[data-pulo-theme="amber"] .breadcrumb:hover {
+	border-color: #fbbf24 !important;
+	box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35) !important;
+}
+
+html[data-pulo-theme="amber"] #menu-bar {
+	background: rgba(34, 19, 5, 0.92) !important;
+	border-top-color: rgba(245, 158, 11, 0.52) !important;
+}
+
+html[data-pulo-theme="amber"] #menu-bar button {
+	background: rgba(68, 38, 10, 0.92) !important;
+	border-color: rgba(245, 158, 11, 0.52) !important;
+	color: #fffbeb !important;
+}
+
+html[data-pulo-theme="amber"] #menu-bar button:hover {
+	background: rgba(112, 65, 16, 0.96) !important;
+	border-color: #fbbf24 !important;
+	box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.55), 0 0 10px rgba(245, 158, 11, 0.35) !important;
+}
+
+/* ===== 6.2 深海藍綠（Teal） ===== */
+html[data-pulo-theme="teal"],
+html[data-pulo-theme="teal"] body {
+	--bg: rgba(4, 32, 52, 0.84) !important;
+	--text: #e0f2fe !important;
+	--background: #031526 !important;
+	--background-color: #031526 !important;
+	--faint-contrast: rgba(20, 184, 166, 0.44) !important;
+	--faint-contrast-trans: rgba(20, 184, 166, 0.24) !important;
+	--mild-contrast: rgba(45, 212, 191, 0.46) !important;
+	--comment-contrast: #5eead4 !important;
+	--good-contrast: #2dd4bf !important;
+	--grid-contrast: rgba(45, 212, 191, 0.4) !important;
+	--button-bg: rgba(6, 52, 78, 0.92) !important;
+	--button-bg-hover: rgba(10, 82, 118, 0.96) !important;
+	--button-text: #f0fdfa !important;
+	--focus-color: #2dd4bf !important;
+	--link: #99f6e4 !important;
+	--deepprevew: #02101d !important;
+	--card-bg: rgba(4, 32, 50, 0.22) !important;
+	--card-hover-bg: rgba(9, 72, 106, 0.92) !important;
+	--card-border: rgba(45, 212, 191, 0.55) !important;
+	--card-hover-border: rgba(94, 234, 212, 0.92) !important;
+	--accent: #14b8a6 !important;
+	background-color: #031221 !important;
+}
+
+html[data-pulo-theme="teal"] header,
+html[data-pulo-theme="teal"] header.header,
+html[data-pulo-theme="teal"] body header {
+	background: rgba(5, 44, 68, 0.9) !important;
+}
+
+html[data-pulo-theme="teal"] .breadcrumb {
+	background-color: rgba(8, 62, 92, 0.92) !important;
+}
+
+html[data-pulo-theme="teal"] .list-wrapper:not(.tiles-mode) ul.dir li {
+	background: rgba(5, 40, 62, 0.74) !important;
+}
+
+html[data-pulo-theme="teal"] .list-wrapper:not(.tiles-mode) ul.dir li:hover,
+html[data-pulo-theme="teal"] .list-wrapper:not(.tiles-mode) ul.dir li:focus-within {
+	background: rgba(10, 78, 112, 0.95) !important;
+	border-color: #5eead4 !important;
+	border-bottom-color: #5eead4 !important;
+	box-shadow: inset 0 1px 0 #5eead4, inset 0 -1px 0 #5eead4, 0 -1px 0 rgba(94, 234, 212, 0.65), 0 1px 0 rgba(94, 234, 212, 0.65) !important;
+}
+
+html[data-pulo-theme="teal"] .dialog {
+	background-color: rgba(4, 32, 50, 0.97) !important;
+}
+
+html[data-pulo-theme="teal"] .tiles-mode ul.dir li:not(:hover):not(:focus-within) {
+	background: rgba(15, 130, 145, 0.10) !important;
+}
+
+html[data-pulo-theme="teal"] .tiles-mode ul.dir li:hover,
+html[data-pulo-theme="teal"] .tiles-mode ul.dir li:focus-within {
+	background: rgba(9, 72, 104, 0.92) !important;
+	border-color: #5eead4 !important;
+	box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(94, 234, 212, 0.45), inset 0 0 10px rgba(45, 212, 191, 0.22) !important;
+}
+
+html[data-pulo-theme="teal"] button:hover,
+html[data-pulo-theme="teal"] .breadcrumb:hover {
+	border-color: #5eead4 !important;
+	box-shadow: 0 0 0 1px rgba(94, 234, 212, 0.35) !important;
+}
+
+html[data-pulo-theme="teal"] #menu-bar {
+	background: rgba(3, 25, 42, 0.92) !important;
+	border-top-color: rgba(45, 212, 191, 0.55) !important;
+}
+
+html[data-pulo-theme="teal"] #menu-bar button {
+	background: rgba(6, 52, 78, 0.92) !important;
+	border-color: rgba(45, 212, 191, 0.55) !important;
+	color: #f0fdfa !important;
+}
+
+html[data-pulo-theme="teal"] #menu-bar button:hover {
+	background: rgba(10, 82, 118, 0.96) !important;
+	border-color: #5eead4 !important;
+	box-shadow: 0 0 0 1px rgba(94, 234, 212, 0.55), 0 0 10px rgba(45, 212, 191, 0.35) !important;
+}
+
+/* ===== 6.3 極簡冷灰（Slate）＋四色系對話框／輸入框／按鈕／縮放徽章 ===== */
+html[data-pulo-theme="slate"],
+html[data-pulo-theme="slate"] body {
+	--bg: rgba(66, 70, 78, 0.84) !important;
+	--text: #f8fafc !important;
+	--background: #2b2e35 !important;
+	--background-color: #2b2e35 !important;
+	--faint-contrast: rgba(203, 213, 225, 0.36) !important;
+	--faint-contrast-trans: rgba(203, 213, 225, 0.18) !important;
+	--mild-contrast: rgba(226, 232, 240, 0.42) !important;
+	--comment-contrast: #cbd5e1 !important;
+	--good-contrast: #e2e8f0 !important;
+	--grid-contrast: rgba(203, 213, 225, 0.34) !important;
+	--button-bg: rgba(82, 87, 97, 0.92) !important;
+	--button-bg-hover: rgba(108, 114, 126, 0.96) !important;
+	--button-text: #ffffff !important;
+	--focus-color: #e2e8f0 !important;
+	--link: #f1f5f9 !important;
+	--deepprevew: #202328 !important;
+	--card-bg: rgba(58, 62, 70, 0.22) !important;
+	--card-hover-bg: rgba(102, 108, 120, 0.92) !important;
+	--card-border: rgba(203, 213, 225, 0.45) !important;
+	--card-hover-border: rgba(248, 250, 252, 0.88) !important;
+	--accent: #cbd5e1 !important;
+	background-color: #26292f !important;
+}
+
+html[data-pulo-theme="slate"] header,
+html[data-pulo-theme="slate"] header.header,
+html[data-pulo-theme="slate"] body header {
+	background: rgba(72, 77, 86, 0.9) !important;
+}
+
+html[data-pulo-theme="slate"] .breadcrumb {
+	background-color: rgba(92, 98, 109, 0.92) !important;
+}
+
+html[data-pulo-theme="slate"] .list-wrapper:not(.tiles-mode) ul.dir li {
+	background: rgba(70, 75, 84, 0.74) !important;
+}
+
+html[data-pulo-theme="slate"] .list-wrapper:not(.tiles-mode) ul.dir li:hover,
+html[data-pulo-theme="slate"] .list-wrapper:not(.tiles-mode) ul.dir li:focus-within {
+	background: rgba(108, 114, 126, 0.95) !important;
+	border-color: #f8fafc !important;
+	border-bottom-color: #f8fafc !important;
+	box-shadow: inset 0 1px 0 #f8fafc, inset 0 -1px 0 #f8fafc, 0 -1px 0 rgba(248, 250, 252, 0.6), 0 1px 0 rgba(248, 250, 252, 0.6) !important;
+}
+
+html[data-pulo-theme="slate"] .tiles-mode ul.dir li:not(:hover):not(:focus-within) {
+	background: rgba(120, 130, 145, 0.10) !important;
+}
+
+html[data-pulo-theme="slate"] .tiles-mode ul.dir li:hover,
+html[data-pulo-theme="slate"] .tiles-mode ul.dir li:focus-within {
+	background: rgba(102, 108, 120, 0.92) !important;
+	border-color: #f8fafc !important;
+	box-shadow: 0 10px 26px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(248, 250, 252, 0.42), inset 0 0 10px rgba(226, 232, 240, 0.18) !important;
+}
+
+html[data-pulo-theme="slate"] button:hover,
+html[data-pulo-theme="slate"] .breadcrumb:hover {
+	border-color: #f8fafc !important;
+	box-shadow: 0 0 0 1px rgba(248, 250, 252, 0.35) !important;
+}
+
+html[data-pulo-theme="slate"] #menu-bar {
+	background: rgba(42, 46, 54, 0.92) !important;
+	border-top-color: rgba(203, 213, 225, 0.45) !important;
+}
+
+html[data-pulo-theme="slate"] #menu-bar button {
+	background: rgba(74, 79, 89, 0.92) !important;
+	border-color: rgba(203, 213, 225, 0.45) !important;
+	color: #f8fafc !important;
+}
+
+html[data-pulo-theme="slate"] #menu-bar button:hover {
+	background: rgba(108, 114, 126, 0.96) !important;
+	border-color: #f8fafc !important;
+	box-shadow: 0 0 0 1px rgba(248, 250, 252, 0.5), 0 0 10px rgba(226, 232, 240, 0.28) !important;
+}
+
+/* ===== 四色系對話框：外框底色、輸入框、內部按鈕（常態 / Hover 雙層亮框） ===== */
+.dialog :is(input:not([type="checkbox"], [type="range"]), select, textarea) {
+	color: var(--text) !important;
+}
+.dialog :is(input:not([type="checkbox"], [type="range"]), select, textarea):is(:focus, :focus-visible) {
+	outline: none !important;
+}
+
+/* 1. 青霧 Mist（預設） */
+:is(html:not([data-pulo-theme]), html[data-pulo-theme="mist"]) .dialog {
+	background: rgba(14, 28, 36, 0.94) !important;
+	border: 1px solid rgba(154, 212, 230, 0.85) !important;
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(154, 212, 230, 0.25) !important;
+}
+:is(html:not([data-pulo-theme]), html[data-pulo-theme="mist"]) .dialog :is(input:not([type="checkbox"], [type="range"]), select, textarea) {
+	background: rgba(10, 18, 22, 0.85) !important;
+	border-color: rgba(154, 212, 230, 0.45) !important;
+}
+:is(html:not([data-pulo-theme]), html[data-pulo-theme="mist"]) .dialog :is(input:not([type="checkbox"], [type="range"]), select, textarea):is(:focus, :focus-visible) {
+	border-color: rgba(154, 212, 230, 0.95) !important;
+	box-shadow: 0 0 0 2px rgba(154, 212, 230, 0.35), 0 0 10px rgba(106, 181, 207, 0.25) !important;
+	background: rgba(14, 26, 32, 0.95) !important;
+}
+:is(html:not([data-pulo-theme]), html[data-pulo-theme="mist"]) .dialog :is(button, [role="button"]) {
+	background: rgba(20, 44, 56, 0.92) !important;
+	border: 1px solid rgba(154, 212, 230, 0.65) !important;
+	color: #eef9fc !important;
+}
+:is(html:not([data-pulo-theme]), html[data-pulo-theme="mist"]) .dialog :is(button, [role="button"]):is(:hover, :focus-visible) {
+	background: rgba(34, 72, 90, 0.96) !important;
+	border-color: rgba(190, 235, 248, 0.98) !important;
+	box-shadow: inset 0 0 0 1px rgba(190, 235, 248, 0.72), 0 0 10px rgba(106, 181, 207, 0.42) !important;
+}
+
+/* 2. 琥珀 Amber */
+html[data-pulo-theme="amber"] .dialog {
+	background: rgba(46, 26, 5, 0.96) !important;
+	border: 1px solid rgba(251, 191, 36, 0.90) !important;
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(251, 191, 36, 0.26) !important;
+}
+html[data-pulo-theme="amber"] .dialog :is(input:not([type="checkbox"], [type="range"]), select, textarea) {
+	background: rgba(28, 16, 4, 0.88) !important;
+	border-color: rgba(245, 158, 11, 0.50) !important;
+}
+html[data-pulo-theme="amber"] .dialog :is(input:not([type="checkbox"], [type="range"]), select, textarea):is(:focus, :focus-visible) {
+	border-color: rgba(251, 191, 36, 0.95) !important;
+	box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.35), 0 0 10px rgba(245, 158, 11, 0.28) !important;
+	background: rgba(42, 24, 7, 0.96) !important;
+}
+html[data-pulo-theme="amber"] .dialog :is(button, [role="button"]) {
+	background: rgba(82, 45, 9, 0.94) !important;
+	border: 1px solid rgba(245, 158, 11, 0.72) !important;
+	color: #fffbeb !important;
+}
+html[data-pulo-theme="amber"] .dialog :is(button, [role="button"]):is(:hover, :focus-visible) {
+	background: rgba(122, 68, 14, 0.98) !important;
+	border-color: rgba(253, 224, 71, 0.98) !important;
+	box-shadow: inset 0 0 0 1px rgba(254, 240, 138, 0.78), 0 0 10px rgba(245, 158, 11, 0.48) !important;
+}
+
+/* 3. 深海藍綠 Teal */
+html[data-pulo-theme="teal"] .dialog {
+	background: rgba(5, 38, 58, 0.96) !important;
+	border: 1px solid rgba(94, 234, 212, 0.90) !important;
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.60), 0 0 0 1px rgba(94, 234, 212, 0.26) !important;
+}
+html[data-pulo-theme="teal"] .dialog :is(input:not([type="checkbox"], [type="range"]), select, textarea) {
+	background: rgba(2, 18, 32, 0.88) !important;
+	border-color: rgba(45, 212, 191, 0.52) !important;
+}
+html[data-pulo-theme="teal"] .dialog :is(input:not([type="checkbox"], [type="range"]), select, textarea):is(:focus, :focus-visible) {
+	border-color: rgba(94, 234, 212, 0.95) !important;
+	box-shadow: 0 0 0 2px rgba(94, 234, 212, 0.35), 0 0 10px rgba(45, 212, 191, 0.28) !important;
+	background: rgba(4, 32, 50, 0.96) !important;
+}
+html[data-pulo-theme="teal"] .dialog :is(button, [role="button"]) {
+	background: rgba(8, 66, 96, 0.94) !important;
+	border: 1px solid rgba(45, 212, 191, 0.72) !important;
+	color: #f0fdfa !important;
+}
+html[data-pulo-theme="teal"] .dialog :is(button, [role="button"]):is(:hover, :focus-visible) {
+	background: rgba(14, 102, 138, 0.98) !important;
+	border-color: rgba(153, 246, 228, 0.98) !important;
+	box-shadow: inset 0 0 0 1px rgba(204, 251, 241, 0.76), 0 0 10px rgba(45, 212, 191, 0.46) !important;
+}
+
+/* 4. 極簡冷灰 Slate */
+html[data-pulo-theme="slate"] .dialog {
+	background: rgba(46, 50, 58, 0.96) !important;
+	border: 1px solid rgba(248, 250, 252, 0.88) !important;
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(248, 250, 252, 0.24) !important;
+}
+html[data-pulo-theme="slate"] .dialog :is(input:not([type="checkbox"], [type="range"]), select, textarea) {
+	background: rgba(34, 37, 44, 0.90) !important;
+	border-color: rgba(203, 213, 225, 0.45) !important;
+}
+html[data-pulo-theme="slate"] .dialog :is(input:not([type="checkbox"], [type="range"]), select, textarea):is(:focus, :focus-visible) {
+	border-color: rgba(248, 250, 252, 0.95) !important;
+	box-shadow: 0 0 0 2px rgba(248, 250, 252, 0.32), 0 0 10px rgba(203, 213, 225, 0.22) !important;
+	background: rgba(58, 62, 70, 0.96) !important;
+}
+html[data-pulo-theme="slate"] .dialog :is(button, [role="button"]) {
+	background: rgba(78, 84, 96, 0.94) !important;
+	border: 1px solid rgba(203, 213, 225, 0.72) !important;
+	color: #f8fafc !important;
+}
+html[data-pulo-theme="slate"] .dialog :is(button, [role="button"]):is(:hover, :focus-visible) {
+	background: rgba(114, 122, 138, 0.98) !important;
+	border-color: #ffffff !important;
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.78), 0 0 10px rgba(226, 232, 240, 0.42) !important;
+}
+
+/* ===== 6.3b 縮放徽章（#pulo-zoom-badge）基底與四色系跟隨 ===== */
+#pulo-zoom-badge {
+	position: fixed;
+	left: 50%;
+	bottom: calc(58px + env(safe-area-inset-bottom, 0px));
+	transform: translate(-50%, 8px);
+	padding: 6px 14px;
+	border-radius: 999px;
+	background: var(--button-bg);
+	color: var(--text);
+	border: 1px solid var(--card-hover-border);
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
+	font-size: 13px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.16s ease, transform 0.16s ease;
+	z-index: 2147483646;
+}
+
+#pulo-zoom-badge.is-visible {
+	opacity: 1;
+	transform: translate(-50%, 0);
+}
+
+:is(html:not([data-pulo-theme]), html[data-pulo-theme="mist"]) #pulo-zoom-badge {
+	background: rgba(14, 28, 36, 0.94) !important;
+	border: 1px solid rgba(154, 212, 230, 0.85) !important;
+	color: #eef9fc !important;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(154, 212, 230, 0.25) !important;
+}
+
+html[data-pulo-theme="amber"] #pulo-zoom-badge {
+	background: rgba(46, 26, 5, 0.96) !important;
+	border: 1px solid rgba(251, 191, 36, 0.90) !important;
+	color: #fffbeb !important;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.60), 0 0 0 1px rgba(251, 191, 36, 0.28) !important;
+}
+
+html[data-pulo-theme="teal"] #pulo-zoom-badge {
+	background: rgba(5, 38, 58, 0.96) !important;
+	border: 1px solid rgba(94, 234, 212, 0.90) !important;
+	color: #f0fdfa !important;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(94, 234, 212, 0.26) !important;
+}
+
+html[data-pulo-theme="slate"] #pulo-zoom-badge {
+	background: rgba(46, 50, 58, 0.96) !important;
+	border: 1px solid rgba(248, 250, 252, 0.88) !important;
+	color: #f8fafc !important;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.56), 0 0 0 1px rgba(248, 250, 252, 0.24) !important;
+}
+
+/* --- 6.3c 四色系：篩選列、剪貼簿浮動列、訊息窗（Toast）（已移除 svg 底色填滿） --- */
+
+/* 1. 青霧 Mist（預設） */
+:is(html:not([data-pulo-theme]), html[data-pulo-theme="mist"]) :is(
+	#filter-bar, .clipboard-bar, .clipboard-panel, .selection-bar,
+	.bottom-bar-stack-positioner > div:has(button[title*="剪貼簿"], button[title*="貼上"], [class*="clipboard"]),
+	[class*="clipboard"], [class*="selection-toolbar"], [class*="bulk-bar"]
+) {
+	background: rgba(14, 28, 36, 0.94) !important;
+	border-color: rgba(154, 212, 230, 0.72) !important;
+	color: #eef9fc !important;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 10px rgba(106, 181, 207, 0.22) !important;
+}
+:is(html:not([data-pulo-theme]), html[data-pulo-theme="mist"]) :is(
+	#filter-bar, .clipboard-bar, .clipboard-panel, .selection-bar,
+	.bottom-bar-stack-positioner > div:has(button[title*="剪貼簿"], button[title*="貼上"], [class*="clipboard"]),
+	[class*="clipboard"], [class*="selection-toolbar"], [class*="bulk-bar"]
+) :is(button, input, select, a, span) {
+	background-color: rgba(20, 44, 56, 0.92) !important;
+	border-color: rgba(154, 212, 230, 0.65) !important;
+	color: #eef9fc !important;
+}
+:is(html:not([data-pulo-theme]), html[data-pulo-theme="mist"]) :is(
+	#filter-bar, .clipboard-bar, .clipboard-panel, .selection-bar,
+	.bottom-bar-stack-positioner > div:has(button[title*="剪貼簿"], button[title*="貼上"], [class*="clipboard"]),
+	[class*="clipboard"], [class*="selection-toolbar"], [class*="bulk-bar"]
+) svg {
+	color: #eef9fc !important;
+}
+:is(html:not([data-pulo-theme]), html[data-pulo-theme="mist"]) :is(
+	#filter-bar, .clipboard-bar, .clipboard-panel, .selection-bar,
+	.bottom-bar-stack-positioner > div:has(button[title*="剪貼簿"], button[title*="貼上"], [class*="clipboard"]),
+	[class*="clipboard"], [class*="selection-toolbar"], [class*="bulk-bar"]
+) :is(button, a):is(:hover, :focus-visible) {
+	background-color: rgba(34, 72, 90, 0.96) !important;
+	border-color: rgba(190, 235, 248, 0.98) !important;
+	box-shadow: 0 0 10px rgba(106, 181, 207, 0.35) !important;
+}
+:is(html:not([data-pulo-theme]), html[data-pulo-theme="mist"]) :is(.toasts > *, .toast, [role="status"] > *, [class*="toast-item"]) {
+	background: rgba(14, 28, 36, 0.95) !important;
+	border: 1px solid rgba(154, 212, 230, 0.88) !important;
+	color: #eef9fc !important;
+	box-shadow: 0 10px 28px rgba(0, 0, 0, 0.58), 0 0 14px rgba(154, 212, 230, 0.35) !important;
+}
+
+/* 2. 琥珀 Amber */
+html[data-pulo-theme="amber"] :is(
+	#filter-bar, .clipboard-bar, .clipboard-panel, .selection-bar,
+	.bottom-bar-stack-positioner > div:has(button[title*="剪貼簿"], button[title*="貼上"], [class*="clipboard"]),
+	[class*="clipboard"], [class*="selection-toolbar"], [class*="bulk-bar"]
+) {
+	background: rgba(46, 26, 5, 0.96) !important;
+	border-color: rgba(251, 191, 36, 0.82) !important;
+	color: #fffbeb !important;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.50), 0 0 12px rgba(245, 158, 11, 0.28) !important;
+}
+html[data-pulo-theme="amber"] :is(
+	#filter-bar, .clipboard-bar, .clipboard-panel, .selection-bar,
+	.bottom-bar-stack-positioner > div:has(button[title*="剪貼簿"], button[title*="貼上"], [class*="clipboard"]),
+	[class*="clipboard"], [class*="selection-toolbar"], [class*="bulk-bar"]
+) :is(button, input, select, a, span) {
+	background-color: rgba(82, 45, 9, 0.94) !important;
+	border-color: rgba(245, 158, 11, 0.72) !important;
+	color: #fffbeb !important;
+}
+html[data-pulo-theme="amber"] :is(
+	#filter-bar, .clipboard-bar, .clipboard-panel, .selection-bar,
+	.bottom-bar-stack-positioner > div:has(button[title*="剪貼簿"], button[title*="貼上"], [class*="clipboard"]),
+	[class*="clipboard"], [class*="selection-toolbar"], [class*="bulk-bar"]
+) svg {
+	color: #fffbeb !important;
+}
+html[data-pulo-theme="amber"] :is(
+	#filter-bar, .clipboard-bar, .clipboard-panel, .selection-bar,
+	.bottom-bar-stack-positioner > div:has(button[title*="剪貼簿"], button[title*="貼上"], [class*="clipboard"]),
+	[class*="clipboard"], [class*="selection-toolbar"], [class*="bulk-bar"]
+) :is(button, a):is(:hover, :focus-visible) {
+	background-color: rgba(122, 68, 14, 0.98) !important;
+	border-color: rgba(253, 224, 71, 0.98) !important;
+	box-shadow: 0 0 10px rgba(245, 158, 11, 0.42) !important;
+}
+html[data-pulo-theme="amber"] :is(.toasts > *, .toast, [role="status"] > *, [class*="toast-item"]) {
+	background: rgba(46, 26, 5, 0.96) !important;
+	border: 1px solid rgba(251, 191, 36, 0.92) !important;
+	color: #fffbeb !important;
+	box-shadow: 0 10px 28px rgba(0, 0, 0, 0.62), 0 0 14px rgba(245, 158, 11, 0.38) !important;
+}
+
+/* 3. 深海藍綠 Teal */
+html[data-pulo-theme="teal"] :is(
+	#filter-bar, .clipboard-bar, .clipboard-panel, .selection-bar,
+	.bottom-bar-stack-positioner > div:has(button[title*="剪貼簿"], button[title*="貼上"], [class*="clipboard"]),
+	[class*="clipboard"], [class*="selection-toolbar"], [class*="bulk-bar"]
+) {
+	background: rgba(5, 38, 58, 0.96) !important;
+	border-color: rgba(94, 234, 212, 0.82) !important;
+	color: #f0fdfa !important;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48), 0 0 12px rgba(45, 212, 191, 0.28) !important;
+}
+html[data-pulo-theme="teal"] :is(
+	#filter-bar, .clipboard-bar, .clipboard-panel, .selection-bar,
+	.bottom-bar-stack-positioner > div:has(button[title*="剪貼簿"], button[title*="貼上"], [class*="clipboard"]),
+	[class*="clipboard"], [class*="selection-toolbar"], [class*="bulk-bar"]
+) :is(button, input, select, a, span) {
+	background-color: rgba(8, 66, 96, 0.94) !important;
+	border-color: rgba(45, 212, 191, 0.72) !important;
+	color: #f0fdfa !important;
+}
+html[data-pulo-theme="teal"] :is(
+	#filter-bar, .clipboard-bar, .clipboard-panel, .selection-bar,
+	.bottom-bar-stack-positioner > div:has(button[title*="剪貼簿"], button[title*="貼上"], [class*="clipboard"]),
+	[class*="clipboard"], [class*="selection-toolbar"], [class*="bulk-bar"]
+) svg {
+	color: #f0fdfa !important;
+}
+html[data-pulo-theme="teal"] :is(
+	#filter-bar, .clipboard-bar, .clipboard-panel, .selection-bar,
+	.bottom-bar-stack-positioner > div:has(button[title*="剪貼簿"], button[title*="貼上"], [class*="clipboard"]),
+	[class*="clipboard"], [class*="selection-toolbar"], [class*="bulk-bar"]
+) :is(button, a):is(:hover, :focus-visible) {
+	background-color: rgba(14, 102, 138, 0.98) !important;
+	border-color: rgba(153, 246, 228, 0.98) !important;
+	box-shadow: 0 0 10px rgba(45, 212, 191, 0.40) !important;
+}
+html[data-pulo-theme="teal"] :is(.toasts > *, .toast, [role="status"] > *, [class*="toast-item"]) {
+	background: rgba(5, 38, 58, 0.96) !important;
+	border: 1px solid rgba(94, 234, 212, 0.92) !important;
+	color: #f0fdfa !important;
+	box-shadow: 0 10px 28px rgba(0, 0, 0, 0.60), 0 0 14px rgba(45, 212, 191, 0.36) !important;
+}
+
+/* 4. 極簡冷灰 Slate */
+html[data-pulo-theme="slate"] :is(
+	#filter-bar, .clipboard-bar, .clipboard-panel, .selection-bar,
+	.bottom-bar-stack-positioner > div:has(button[title*="剪貼簿"], button[title*="貼上"], [class*="clipboard"]),
+	[class*="clipboard"], [class*="selection-toolbar"], [class*="bulk-bar"]
+) {
+	background: rgba(46, 50, 58, 0.96) !important;
+	border-color: rgba(203, 213, 225, 0.78) !important;
+	color: #f8fafc !important;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.46), 0 0 12px rgba(226, 232, 240, 0.22) !important;
+}
+html[data-pulo-theme="slate"] :is(
+	#filter-bar, .clipboard-bar, .clipboard-panel, .selection-bar,
+	.bottom-bar-stack-positioner > div:has(button[title*="剪貼簿"], button[title*="貼上"], [class*="clipboard"]),
+	[class*="clipboard"], [class*="selection-toolbar"], [class*="bulk-bar"]
+) :is(button, input, select, a, span) {
+	background-color: rgba(78, 84, 96, 0.94) !important;
+	border-color: rgba(203, 213, 225, 0.72) !important;
+	color: #f8fafc !important;
+}
+html[data-pulo-theme="slate"] :is(
+	#filter-bar, .clipboard-bar, .clipboard-panel, .selection-bar,
+	.bottom-bar-stack-positioner > div:has(button[title*="剪貼簿"], button[title*="貼上"], [class*="clipboard"]),
+	[class*="clipboard"], [class*="selection-toolbar"], [class*="bulk-bar"]
+) svg {
+	color: #f8fafc !important;
+}
+html[data-pulo-theme="slate"] :is(
+	#filter-bar, .clipboard-bar, .clipboard-panel, .selection-bar,
+	.bottom-bar-stack-positioner > div:has(button[title*="剪貼簿"], button[title*="貼上"], [class*="clipboard"]),
+	[class*="clipboard"], [class*="selection-toolbar"], [class*="bulk-bar"]
+) :is(button, a):is(:hover, :focus-visible) {
+	background-color: rgba(114, 122, 138, 0.98) !important;
+	border-color: #ffffff !important;
+	box-shadow: 0 0 10px rgba(226, 232, 240, 0.35) !important;
+}
+html[data-pulo-theme="slate"] :is(.toasts > *, .toast, [role="status"] > *, [class*="toast-item"]) {
+	background: rgba(46, 50, 58, 0.96) !important;
+	border: 1px solid rgba(248, 250, 252, 0.90) !important;
+	color: #f8fafc !important;
+	box-shadow: 0 10px 28px rgba(0, 0, 0, 0.58), 0 0 14px rgba(226, 232, 240, 0.32) !important;
+}
+
+/* ===== 6.4 前台色系燈箱按鈕 ===== */
+#pulo-theme-switch-btn {
+	order: -999 !important;
+	flex: 1 1 0 !important;
+	min-width: 0 !important;
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	gap: 0.35em !important;
+	padding: 0.26em 0.45em 0.2em !important;
+	min-height: 30px !important;
+	height: 30px !important;
+	font-size: 14px !important;
+	line-height: 1.3 !important;
+	white-space: nowrap !important;
+	overflow: hidden !important;
+	text-overflow: ellipsis !important;
+}
+
+#pulo-theme-switch-btn .pulo-theme-icon {
+	display: inline-flex !important;
+	align-items: center !important;
+	justify-content: center !important;
+	flex-shrink: 0 !important;
+	font-size: 14px !important;
+	line-height: 1 !important;
+}
+
+@media (max-width: 720px) {
+	#pulo-theme-switch-btn {
+		gap: 0 !important;
+		padding: 0.2em 0.25em !important;
+		min-height: 32px !important;
+		height: 32px !important;
+		font-size: 0 !important;
+	}
+
+	#pulo-theme-switch-btn .pulo-theme-label {
+		display: none !important;
+	}
+
+	#pulo-theme-switch-btn .pulo-theme-icon {
+		font-size: 16px !important;
+		line-height: 1 !important;
+	}
+}
+
+/* ===== 6.5 列表模式常態透明（含琥珀／海藍／冷灰），指到時才亮起 ===== */
+.list-wrapper:not(.tiles-mode) ul.dir li:not(:hover):not(:focus-within),
+html[data-pulo-theme="amber"] .list-wrapper:not(.tiles-mode) ul.dir li:not(:hover):not(:focus-within),
+html[data-pulo-theme="teal"] .list-wrapper:not(.tiles-mode) ul.dir li:not(:hover):not(:focus-within),
+html[data-pulo-theme="slate"] .list-wrapper:not(.tiles-mode) ul.dir li:not(:hover):not(:focus-within) {
+	background: transparent !important;
+	background-color: transparent !important;
+	box-shadow: none !important;
+}
+
+/* ===== 6.5d 四色系「磁磚＋列表」資料夾 SVG 統一同一色（不碰縮放與定位） ===== */
+:is(
+	html:not([data-pulo-theme]),
+	html[data-pulo-theme="mist"],
+	html[data-pulo-theme="amber"],
+	html[data-pulo-theme="teal"],
+	html[data-pulo-theme="slate"]
+) :is(.tiles-mode, .list-wrapper:not(.tiles-mode)) ul.dir li .link-wrapper a :is(
+	.icon:not(img),
+	svg,
+	svg *
+) {
+	color: #8fb4cc !important;
+	fill: #8fb4cc !important;
+}
+
+
+/* ============================================================================
+ * 6.6 磁磚縮圖四角圓角（含 Hover / 展開）
+ * ============================================================================ */
+.tiles-mode ul.dir li .link-wrapper a img.icon:not(.pulo-custom-folder-icon),
+.tiles-mode ul.dir li:hover .link-wrapper a img.icon:not(.pulo-custom-folder-icon),
+.tiles-mode ul.dir li:focus-within .link-wrapper a img.icon:not(.pulo-custom-folder-icon),
+.tiles-mode ul.dir li.pulo-expanded .link-wrapper a img.icon:not(.pulo-custom-folder-icon) {
+	border-radius: var(--tile-radius-inner) !important;
+	clip-path: inset(0 round var(--tile-radius-inner)) !important;
+}
+
+
+/* ============================================================================
+ * 6.7 Windows 常用檔分群縮放（融合版 · 對應 1.5 / 1.5.1 / 1.6 / 6.7）
+ * ============================================================================ */
+:root {
+	--pulo-list-win-icon: 36px;
+	--pulo-list-win-icon-max: 42px;
+	--pulo-tile-exe-pad: 5%;
+	--pulo-tile-doc-pad: 5%;
+}
+
+/* 1. 磁磚模式：只調圖示內縮與比例，不改 li 頂端對齊與防抖高度 */
+.tiles-mode ul.dir li:has(
+	.link-wrapper a:is(
+		[href$=".exe" i], [href$=".msi" i], [href$=".iso" i],
+		[href$=".zip" i], [href$=".7z" i], [href$=".rar" i],
+		[href$=".reg" i], [href$=".bat" i], [href$=".cmd" i], [href$=".ps1" i],
+		[href$=".pdf" i], [href$=".doc" i], [href$=".docx" i],
+		[href$=".xls" i], [href$=".xlsx" i], [href$=".ppt" i], [href$=".pptx" i],
+		[href$=".txt" i], [href$=".ini" i]
+	)
+) {
+	padding-bottom: 8px !important;
+}
+
+.tiles-mode ul.dir li:has(.link-wrapper a:is([href$=".exe" i], [href$=".msi" i], [href$=".iso" i]))
+	.link-wrapper a :is(.icon, img.icon):not(.pulo-custom-folder-icon) {
+	object-fit: contain !important;
+	padding: var(--pulo-tile-exe-pad) !important;
+	box-sizing: border-box !important;
+}
+
+.tiles-mode ul.dir li:has(
+	.link-wrapper a:is(
+		[href$=".zip" i], [href$=".7z" i], [href$=".rar" i],
+		[href$=".reg" i], [href$=".bat" i], [href$=".cmd" i], [href$=".ps1" i],
+		[href$=".pdf" i], [href$=".doc" i], [href$=".docx" i],
+		[href$=".xls" i], [href$=".xlsx" i], [href$=".ppt" i], [href$=".pptx" i],
+		[href$=".txt" i], [href$=".ini" i]
+	)
+) .link-wrapper a :is(.icon, img.icon):not(.pulo-custom-folder-icon) {
+	object-fit: contain !important;
+	padding: var(--pulo-tile-doc-pad) !important;
+	box-sizing: border-box !important;
+}
+
+/* 2. 列表模式：統一外掛圖示尺寸，蓋掉原本 .exe 的 scale 變形 */
+.list-wrapper:not(.tiles-mode) ul.dir li:not(.is-folder):has(
+	.link-wrapper a:is(
+		[href$=".exe" i], [href$=".msi" i], [href$=".iso" i],
+		[href$=".zip" i], [href$=".7z" i], [href$=".rar" i],
+		[href$=".reg" i], [href$=".bat" i], [href$=".cmd" i], [href$=".ps1" i],
+		[href$=".pdf" i], [href$=".doc" i], [href$=".docx" i],
+		[href$=".xls" i], [href$=".xlsx" i], [href$=".ppt" i], [href$=".pptx" i],
+		[href$=".txt" i], [href$=".ini" i]
+	)
+) :is(.icon, img.icon):not(.pulo-custom-folder-icon) {
+	width: calc(var(--pulo-list-win-icon) * var(--pulo-list-scale, 1)) !important;
+	min-width: calc(var(--pulo-list-win-icon) * var(--pulo-list-scale, 1)) !important;
+	max-width: calc(var(--pulo-list-win-icon-max) * var(--pulo-list-scale, 1)) !important;
+	height: calc(var(--pulo-list-win-icon) * var(--pulo-list-scale, 1)) !important;
+	min-height: calc(var(--pulo-list-win-icon) * var(--pulo-list-scale, 1)) !important;
+	max-height: calc(var(--pulo-list-win-icon-max) * var(--pulo-list-scale, 1)) !important;
+	object-fit: contain !important;
+	transform: none !important;
+}
+
+
+/* ===== 6.7b .exe 原生圖示保持完整比例（不被 cover 裁切） ===== */
+.tiles-mode ul.dir li .link-wrapper a img.pulo-exe-icon {
+	object-fit: contain !important;
+	padding: 8% !important;
+	background: transparent !important;
+	clip-path: none !important;
+}
+
+.list-wrapper:not(.tiles-mode) ul.dir li img.pulo-exe-icon {
+	width: calc(var(--pulo-list-win-icon, 36px) * var(--pulo-list-scale, 1)) !important;
+	height: calc(var(--pulo-list-win-icon, 36px) * var(--pulo-list-scale, 1)) !important;
+	object-fit: contain !important;
+	transform: none !important;
+}
+
+/* ============================================================================
+ * 6.8 磁磚 --name-height 與文字區高度收緊（貼齊 1.jpg 比例）
+ * ============================================================================ */
+.tiles-mode {
+	/* 文字區保底高度：單行檔名 + 檔案大小 + 上下微留白 */
+	--pulo-tile-label-reserve: 2.85em;
+	--name-height: calc(var(--media-h) + var(--pulo-tile-label-reserve)) !important;
+}
+
+@media (min-width: 1025px) {
+	.tiles-mode {
+		--name-height: max(76px, calc(var(--media-h) + var(--pulo-tile-label-reserve))) !important;
+	}
+}
+
+@media (max-width: 720px) {
+	.tiles-mode {
+		--pulo-tile-effective: max(-5.5, var(--tile-size));
+		--media-h: clamp(26px, calc(3.62 * (2.15rem + 0.54rem * var(--pulo-tile-effective))), 26rem);
+		--pulo-tile-label-reserve: 2.75em;
+		--name-height: max(54px, calc(var(--media-h) + var(--pulo-tile-label-reserve))) !important;
+	}
+}
+
+/* ============================================================================
+ * 6.9 磁磚防抖＋目錄去橫線＋Hover 展開檔名（保留容量顯示）
+ * ============================================================================ */
+.tiles-mode ul.dir li .link-wrapper a,
+.tiles-mode ul.dir li .link-wrapper a:hover,
+.tiles-mode ul.dir li .link-wrapper a .entry-name,
+.tiles-mode ul.dir li .link-wrapper a .icon.icon:not(img) {
+	text-decoration: none !important;
+	border-bottom: none !important;
+}
+
+.tiles-mode ul.dir li .link-wrapper a .icon.icon:not(img)::after,
+.tiles-mode ul.dir li .link-wrapper a .icon.icon:not(img)::before {
+	text-decoration: none !important;
+}
+
+.tiles-mode ul.dir li:hover,
+.tiles-mode ul.dir li:focus-within,
+.tiles-mode ul.dir li.pulo-expanded {
+	height: auto !important;
+	min-height: var(--name-height) !important;
+	max-height: none !important;
+	overflow: visible !important;
+	z-index: 20 !important;
+}
+
+.tiles-mode ul.dir li:hover .link-wrapper a .entry-name,
+.tiles-mode ul.dir li:focus-within .link-wrapper a .entry-name,
+.tiles-mode ul.dir li.pulo-expanded .link-wrapper a .entry-name {
+	position: relative !important;
+	width: 100% !important;
+	max-width: 100% !important;
+	height: auto !important;
+	max-height: none !important;
+	line-height: 1.3 !important;
+	padding: 0 4px !important;
+	margin: 0.22em 0 0 0 !important;
+	background: transparent !important;
+	box-shadow: none !important;
+	white-space: normal !important;
+	word-break: break-word !important;
+	overflow-wrap: anywhere !important;
+	overflow: visible !important;
+	text-overflow: clip !important;
+	color: #ffffff !important;
+}
+
+.tiles-mode ul.dir li:hover .entry-panel,
+.tiles-mode ul.dir li:focus-within .entry-panel,
+.tiles-mode ul.dir li.pulo-expanded .entry-panel {
+	position: relative !important;
+	height: auto !important;
+	overflow: visible !important;
+	margin-top: 0.12em !important;
+}
+
+
+/* ===== 磁磚勾選框：只拉高層級，沿用原本外觀 ===== */
+.tiles-mode ul.dir li input[type=checkbox] {
+	position: absolute !important;
+	top: 8px !important;
+	right: 8px !important;
+	z-index: 20 !important;
+	opacity: 1 !important;
+	visibility: visible !important;
+}
+
+/* 借用現有磁磚骨架：hover 往下長高時，鎖定媒體高度與面板不重疊 */
+.tiles-mode ul.dir li .link-wrapper a > span:has(> img.icon),
+.tiles-mode ul.dir li .link-wrapper a > span:has(> .icon),
+.tiles-mode ul.dir li .link-wrapper a img.icon,
+.tiles-mode ul.dir li .link-wrapper a .icon.icon:not(img) {
+	flex: 0 0 var(--media-h);
+	min-height: var(--media-h);
+	max-height: var(--media-h);
+	box-sizing: border-box;
+}
+
+.tiles-mode ul.dir li .entry-panel {
+	flex: 0 0 auto;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.tiles-mode ul.dir li:hover .link-wrapper a img.icon,
+.tiles-mode ul.dir li:hover .link-wrapper a .icon.icon:not(img) {
+	height: var(--media-h);
+	transform: none;
+}
+
+/* ============================================================================
+ * 6.11 磁磚 Grid 骨架、Icon 鎖定與全色系 Hover/展開外框（安靜相容版）
+ * ============================================================================ */
+.tiles-mode ul.dir li,
+.tiles-mode ul.dir li:nth-of-type(odd),
+.tiles-mode ul.dir li:nth-of-type(even) {
+	text-align: center !important;
+	position: relative !important;
+	display: grid !important;
+	grid-template-columns: minmax(0, 1fr) !important;
+	grid-template-rows: var(--media-h) auto auto !important;
+	align-content: start !important;
+	justify-items: center !important;
+	width: 100% !important;
+	height: var(--name-height) !important;
+	min-height: var(--name-height) !important;
+	overflow: hidden !important;
+	padding: 0.3em 0.06em 0.5em !important;
+	border: 1px solid var(--card-border) !important;
+	border-radius: var(--tile-radius) !important;
+	box-sizing: border-box !important;
+	transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease !important;
+	touch-action: manipulation !important;
+}
+
+.tiles-mode ul.dir li .link-wrapper,
+.tiles-mode ul.dir li .link-wrapper a,
+.tiles-mode ul.dir li:hover .link-wrapper,
+.tiles-mode ul.dir li:hover .link-wrapper a {
+	display: contents !important;
+}
+
+/* 真正的 thumbnails 縮圖：保留適配與圓角，不碰 file-icons */
+.tiles-mode ul.dir li .link-wrapper a > img.pulo-media-thumb:not(.pulo-custom-folder-icon):not(.pulo-exe-icon):not(.pulo-file-icon-thumb) {
+	grid-row: 1 !important;
+	align-self: start !important;
+	width: 100% !important;
+	height: var(--media-h) !important;
+	object-fit: cover !important;
+	border-radius: var(--tile-radius-inner) !important;
+	clip-path: inset(0 round var(--tile-radius-inner)) !important;
+	transform: none !important;
+}
+
+/* file-icons / 原生圖示：維持 contain 不裁切 */
+.tiles-mode ul.dir li .link-wrapper a > :is(img.icon, .icon, svg):not(.pulo-custom-folder-icon):not(.pulo-media-thumb),
+.tiles-mode ul.dir li .link-wrapper a > img.pulo-file-icon-thumb {
+	grid-row: 1 !important;
+	align-self: center !important;
+	max-width: 100% !important;
+	max-height: var(--media-h) !important;
+	object-fit: contain !important;
+	transform: none !important;
+}
+
+.tiles-mode ul.dir li .link-wrapper a .entry-name {
+	grid-row: 2 !important;
+}
+
+.tiles-mode ul.dir li .entry-panel {
+	grid-row: 3 !important;
+}
+
+.tiles-mode ul.dir li:is(:hover, :focus-within, .pulo-expanded) {
+	height: auto !important;
+	min-height: var(--name-height) !important;
+	max-height: calc(100dvh - 96px - env(safe-area-inset-bottom, 0px)) !important;
+	overflow: visible !important;
+	z-index: 30 !important;
+	grid-template-rows: var(--media-h) minmax(0, auto) minmax(0, auto) !important;
+}
+
+html:not([data-pulo-theme]) .tiles-mode ul.dir li:is(:hover, :focus-within, .pulo-expanded),
+html[data-pulo-theme="mist"] .tiles-mode ul.dir li:is(:hover, :focus-within, .pulo-expanded) {
+	background: rgba(34, 62, 74, 0.92) !important;
+	border-color: rgba(154, 212, 230, 0.85) !important;
+}
+
+html[data-pulo-theme="amber"] .tiles-mode ul.dir li:is(:hover, :focus-within, .pulo-expanded) {
+	background: rgba(78, 45, 11, 0.95) !important;
+	border-color: #fbbf24 !important;
+}
+
+html[data-pulo-theme="teal"] .tiles-mode ul.dir li:is(:hover, :focus-within, .pulo-expanded) {
+	background: rgba(9, 72, 104, 0.95) !important;
+	border-color: #5eead4 !important;
+}
+
+html[data-pulo-theme="slate"] .tiles-mode ul.dir li:is(:hover, :focus-within, .pulo-expanded) {
+	background: rgba(102, 108, 120, 0.95) !important;
+	border-color: #f8fafc !important;
+}
+
+.list-wrapper:not(.tiles-mode) ul.dir li.is-folder:is(:hover, :focus-within, .pulo-expanded) {
+	height: auto !important;
+	overflow: visible !important;
+	z-index: 10 !important;
+}
+
+/* ============================================================================
+ * 6.13 前台色系直選面板（#pulo-theme-picker）四色系跟隨＋四鈕獨立色
+ * 說明：
+ *   - 外框面板：依目前套用中的主題（mist / amber / teal / slate）跟隨變色
+ *   - 內部四鈕：依序對應青霧、琥珀、海藍、冷灰各自代表色，並保留啟用/Hover 光暈
+ * ============================================================================ */
+#pulo-theme-picker {
+	position: fixed;
+	display: flex;
+	gap: 6px;
+	padding: 8px;
+	border-radius: 12px;
+	background: rgba(14, 24, 29, 0.96);
+	border: 1px solid var(--card-hover-border);
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+	backdrop-filter: blur(10px);
+	z-index: 2147483647;
+}
+
+#pulo-theme-picker button {
+	padding: 6px 10px !important;
+	border-radius: 8px !important;
+	font-size: 13px !important;
+	white-space: nowrap !important;
+}
+
+/* 1. 青霧 Mist（預設）外框 */
+:is(html:not([data-pulo-theme]), html[data-pulo-theme="mist"]) #pulo-theme-picker {
+	background: rgba(14, 28, 36, 0.96) !important;
+	border: 1px solid rgba(154, 212, 230, 0.85) !important;
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(154, 212, 230, 0.25) !important;
+}
+
+/* 2. 琥珀 Amber 外框 */
+html[data-pulo-theme="amber"] #pulo-theme-picker {
+	background: rgba(46, 26, 5, 0.97) !important;
+	border: 1px solid rgba(251, 191, 36, 0.90) !important;
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.62), 0 0 0 1px rgba(251, 191, 36, 0.28) !important;
+}
+
+/* 3. 深海藍綠 Teal 外框 */
+html[data-pulo-theme="teal"] #pulo-theme-picker {
+	background: rgba(5, 38, 58, 0.97) !important;
+	border: 1px solid rgba(94, 234, 212, 0.90) !important;
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.60), 0 0 0 1px rgba(94, 234, 212, 0.26) !important;
+}
+
+/* 4. 極簡冷灰 Slate 外框 */
+html[data-pulo-theme="slate"] #pulo-theme-picker {
+	background: rgba(46, 50, 58, 0.97) !important;
+	border: 1px solid rgba(248, 250, 252, 0.88) !important;
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(248, 250, 252, 0.24) !important;
+}
+
+/* 按鈕 1：青霧 Mist 獨立色 */
+#pulo-theme-picker button:nth-child(1) {
+	background: rgba(20, 44, 56, 0.94) !important;
+	border: 1px solid rgba(154, 212, 230, 0.65) !important;
+	color: #eef9fc !important;
+}
+#pulo-theme-picker button:nth-child(1):is(:hover, :focus-visible, [data-active="1"]) {
+	background: rgba(34, 72, 90, 0.98) !important;
+	border-color: rgba(190, 235, 248, 0.98) !important;
+	box-shadow: inset 0 0 0 1px rgba(190, 235, 248, 0.72), 0 0 10px rgba(106, 181, 207, 0.45) !important;
+}
+
+/* 按鈕 2：琥珀 Amber 獨立色 */
+#pulo-theme-picker button:nth-child(2) {
+	background: rgba(82, 45, 9, 0.94) !important;
+	border: 1px solid rgba(245, 158, 11, 0.72) !important;
+	color: #fffbeb !important;
+}
+#pulo-theme-picker button:nth-child(2):is(:hover, :focus-visible, [data-active="1"]) {
+	background: rgba(122, 68, 14, 0.98) !important;
+	border-color: rgba(253, 224, 71, 0.98) !important;
+	box-shadow: inset 0 0 0 1px rgba(254, 240, 138, 0.78), 0 0 10px rgba(245, 158, 11, 0.48) !important;
+}
+
+/* 按鈕 3：海藍 Teal 獨立色 */
+#pulo-theme-picker button:nth-child(3) {
+	background: rgba(8, 66, 96, 0.94) !important;
+	border: 1px solid rgba(45, 212, 191, 0.72) !important;
+	color: #f0fdfa !important;
+}
+#pulo-theme-picker button:nth-child(3):is(:hover, :focus-visible, [data-active="1"]) {
+	background: rgba(14, 102, 138, 0.98) !important;
+	border-color: rgba(153, 246, 228, 0.98) !important;
+	box-shadow: inset 0 0 0 1px rgba(204, 251, 241, 0.76), 0 0 10px rgba(45, 212, 191, 0.46) !important;
+}
+
+/* 按鈕 4：冷灰 Slate 獨立色 */
+#pulo-theme-picker button:nth-child(4) {
+	background: rgba(78, 84, 96, 0.94) !important;
+	border: 1px solid rgba(203, 213, 225, 0.72) !important;
+	color: #f8fafc !important;
+}
+#pulo-theme-picker button:nth-child(4):is(:hover, :focus-visible, [data-active="1"]) {
+	background: rgba(114, 122, 138, 0.98) !important;
+	border-color: #ffffff !important;
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.78), 0 0 10px rgba(226, 232, 240, 0.42) !important;
+}
+
+/* ============================================================================
+ * 6.14 四色系氣泡通知（.dialog-alert-info）與確認窗關閉鈕統一
+ * ============================================================================ */
+html body .dialog-backdrop.dialog-alert-info {
+	position: fixed !important;
+	inset: auto 18px 84px auto !important;
+	width: auto !important;
+	height: auto !important;
+	max-width: min(92vw, 380px) !important;
+	padding: 0 !important;
+	margin: 0 !important;
+	background: transparent !important;
+	background-color: transparent !important;
+	background-image: none !important;
+	backdrop-filter: none !important;
+	-webkit-backdrop-filter: none !important;
+	pointer-events: none !important;
+	z-index: 2147483646 !important;
+	display: flex !important;
+	align-items: flex-end !important;
+	justify-content: flex-end !important;
+}
+
+html body .dialog-backdrop.dialog-alert-info .dialog {
+	position: relative !important;
+	inset: auto !important;
+	transform: none !important;
+	margin: 0 !important;
+	width: auto !important;
+	min-width: 240px !important;
+	max-width: min(92vw, 380px) !important;
+	max-height: none !important;
+	zoom: 1 !important;
+	pointer-events: auto !important;
+	border-radius: 14px !important;
+	padding: 12px 16px !important;
+	backdrop-filter: blur(10px) !important;
+	-webkit-backdrop-filter: blur(10px) !important;
+}
+
+@media (max-width: 720px) {
+	html body .dialog-backdrop.dialog-alert-info {
+		inset: auto 12px 76px 12px !important;
+		max-width: none !important;
+		justify-content: center !important;
+	}
+
+	html body .dialog-backdrop.dialog-alert-info .dialog {
+		width: 100% !important;
+		max-width: 100% !important;
+		transform: none !important;
+		zoom: 1 !important;
+	}
+}
+
+/* 青霧 Mist（預設） */
+:is(html:not([data-pulo-theme]), html[data-pulo-theme="mist"]) .dialog-backdrop.dialog-alert-info .dialog {
+	background: rgba(14, 28, 36, 0.95) !important;
+	border: 1px solid rgba(154, 212, 230, 0.85) !important;
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.52), 0 0 12px rgba(106, 181, 207, 0.25) !important;
+}
+
+/* 琥珀 Amber */
+html[data-pulo-theme="amber"] .dialog-backdrop.dialog-alert-info .dialog {
+	background: rgba(46, 26, 5, 0.96) !important;
+	border: 1px solid rgba(251, 191, 36, 0.88) !important;
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.58), 0 0 12px rgba(245, 158, 11, 0.28) !important;
+}
+
+/* 海藍 Teal */
+html[data-pulo-theme="teal"] .dialog-backdrop.dialog-alert-info .dialog {
+	background: rgba(5, 38, 58, 0.96) !important;
+	border: 1px solid rgba(94, 234, 212, 0.88) !important;
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.56), 0 0 12px rgba(45, 212, 191, 0.28) !important;
+}
+
+/* 冷灰 Slate */
+html[data-pulo-theme="slate"] .dialog-backdrop.dialog-alert-info .dialog {
+	background: rgba(46, 50, 58, 0.96) !important;
+	border: 1px solid rgba(248, 250, 252, 0.86) !important;
+	box-shadow: 0 12px 30px rgba(0, 0, 0, 0.54), 0 0 12px rgba(226, 232, 240, 0.22) !important;
+}
+
+/* 四色系確認窗：收斂左上角圖示底塊與右上角關閉鈕，不改對話框原色 */
+html body .dialog-backdrop:not(.dialog-alert-info) .dialog .dialog-icon:not(.dialog-closer) {
+	background: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+}
+
+:is(html:not([data-pulo-theme]), html[data-pulo-theme="mist"]) .dialog-backdrop:not(.dialog-alert-info) .dialog .dialog-closer {
+	background: rgba(20, 44, 56, 0.72) !important;
+	border-color: rgba(154, 212, 230, 0.48) !important;
+}
+
+html[data-pulo-theme="amber"] .dialog-backdrop:not(.dialog-alert-info) .dialog .dialog-closer {
+	background: rgba(69, 26, 3, 0.72) !important;
+	border-color: rgba(251, 191, 36, 0.48) !important;
+}
+
+html[data-pulo-theme="teal"] .dialog-backdrop:not(.dialog-alert-info) .dialog .dialog-closer {
+	background: rgba(8, 66, 96, 0.72) !important;
+	border-color: rgba(94, 234, 212, 0.48) !important;
+}
+
+html[data-pulo-theme="slate"] .dialog-backdrop:not(.dialog-alert-info) .dialog .dialog-closer {
+	background: rgba(78, 84, 96, 0.72) !important;
+	border-color: rgba(203, 213, 225, 0.48) !important;
+}
+
+
+/* ===== 6.14b 四色系勾勾框底色／邊框對齊（不碰縮放與定位） ===== */
+:is(html:not([data-pulo-theme]), html[data-pulo-theme="mist"]) .pulo-alert-check-box {
+	background: rgba(20, 44, 56, 0.94) !important;
+	border-color: rgba(154, 212, 230, 0.92) !important;
+	color: #eef9fc !important;
+}
+
+html[data-pulo-theme="amber"] .pulo-alert-check-box {
+	background: rgba(82, 45, 9, 0.95) !important;
+	border-color: rgba(251, 191, 36, 0.92) !important;
+	color: #fffbeb !important;
+}
+
+html[data-pulo-theme="teal"] .pulo-alert-check-box {
+	background: rgba(8, 66, 96, 0.95) !important;
+	border-color: rgba(94, 234, 212, 0.92) !important;
+	color: #f0fdfa !important;
+}
+
+html[data-pulo-theme="slate"] .pulo-alert-check-box {
+	background: rgba(78, 84, 96, 0.95) !important;
+	border-color: rgba(248, 250, 252, 0.90) !important;
+	color: #f8fafc !important;
+}
+
+/* ============================================================================
+ * 6.15 修正：桌機「選項」窗免捲軸＋置中對齊＋收緊文字行距上下空間（v11）
+ * ============================================================================ */
+@media (min-width: 721px) {
+	.dialog-backdrop:has(input[type="range"]) {
+		display: flex !important;
+		align-items: center !important;
+		justify-content: center !important;
+		padding: 12px 16px 46px !important;
+		box-sizing: border-box !important;
+	}
+
+	.dialog-backdrop:has(input[type="range"]) > .dialog,
+	.dialog-backdrop > .dialog:has(input[type="range"]) {
+		position: relative !important;
+		top: auto !important;
+		bottom: auto !important;
+		left: auto !important;
+		right: auto !important;
+		transform: none !important;
+		margin: auto !important;
+		max-height: calc(100dvh - 58px) !important;
+		height: auto !important;
+		overflow: visible !important;
+		padding: 10px 15px 12px !important;
+		box-sizing: border-box !important;
+		font-size: 13.5px !important;
+		line-height: 1.15 !important;
+	}
+
+	.dialog-backdrop > .dialog:has(input[type="range"]) :is(.dialog-header, .dialog-title) {
+		position: relative !important;
+		z-index: 2 !important;
+		margin-top: 0 !important;
+		margin-bottom: 5px !important;
+		padding-top: 1px !important;
+		padding-bottom: 3px !important;
+		line-height: 1.15 !important;
+	}
+
+	.dialog-backdrop > .dialog:has(input[type="range"]) > .dialog-content,
+	.dialog-backdrop > .dialog:has(input[type="range"]) .dialog-content {
+		display: flex !important;
+		flex-direction: column !important;
+		gap: 4px !important;
+		max-height: none !important;
+		height: auto !important;
+		overflow: visible !important;
+		padding: 0 !important;
+		line-height: 1.15 !important;
+	}
+
+	.dialog-backdrop > .dialog:has(input[type="range"]) .dialog-content > * {
+		margin-top: 0 !important;
+		margin-bottom: 0 !important;
+		padding-top: 0 !important;
+		padding-bottom: 0 !important;
+		line-height: 1.15 !important;
+	}
+
+	.dialog-backdrop > .dialog:has(input[type="range"]) .dialog-content :is(label, .dialog-row, .field, div) {
+		line-height: 1.15 !important;
+	}
+
+	.dialog-backdrop > .dialog:has(input[type="range"]) .dialog-content :is(button, select, input:not([type="checkbox"], [type="range"])) {
+		padding-top: 0.24em !important;
+		padding-bottom: 0.24em !important;
+		line-height: 1.15 !important;
+	}
+
+	.dialog-backdrop > .dialog:has(input[type="range"]) .dialog-content input[type="range"] {
+		margin-top: 1px !important;
+		margin-bottom: 1px !important;
+	}
+}
+
+/* ============================================================================
+ * 6.16 手機端「檔案選單」精簡與完整顯示修正
+ * ============================================================================ */
+@media (max-width: 720px) {
+	.dialog-backdrop.file-dialog {
+		padding: 10px 10px 54px 10px !important;
+	}
+
+	.dialog-backdrop.file-dialog .dialog {
+		width: min(84vw, 420px) !important;
+		max-width: calc(100vw - 24px) !important;
+		max-height: calc(100dvh - 76px - env(safe-area-inset-bottom, 0px)) !important;
+		padding: 10px 12px 12px !important;
+		font-size: 16px !important;
+		line-height: 1.3 !important;
+		overflow-y: auto !important;
+		-webkit-overflow-scrolling: touch !important;
+	}
+
+	.dialog-backdrop.file-dialog .dialog :is(.dialog-header, .dialog-title, h2, h3) {
+		font-size: 18px !important;
+		margin-bottom: 6px !important;
+		padding-right: 34px !important;
+	}
+
+	.dialog-backdrop.file-dialog .dialog :is(.file-name, .entry-name) {
+		font-size: 16px !important;
+		line-height: 1.28 !important;
+		word-break: break-all !important;
+		display: -webkit-box !important;
+		-webkit-line-clamp: 2 !important;
+		-webkit-box-orient: vertical !important;
+		overflow: hidden !important;
+	}
+
+	.dialog-backdrop.file-dialog .dialog :is(p, dl, dd, dt, label, .meta, .info, .details, .dialog-content > div, .dialog-content > span) {
+		margin-top: 2px !important;
+		margin-bottom: 3px !important;
+		font-size: 14.5px !important;
+		line-height: 1.25 !important;
+	}
+
+	.dialog-backdrop.file-dialog .dialog :is(button, .menu-item, [role="menuitem"], a.button) {
+		min-height: 34px !important;
+		padding: 5px 8px !important;
+		font-size: 15.5px !important;
+		line-height: 1.2 !important;
+	}
+}
+
+/* 6.16b 桌機端「檔案選單」寬度上限與長檔名折行 */
+@media (min-width: 721px) {
+	.dialog-backdrop.file-dialog .dialog {
+		width: min(54vw, 520px) !important;
+		max-width: 520px !important;
+	}
+
+	.dialog-backdrop.file-dialog .dialog :is(.file-name, .entry-name) {
+		overflow-wrap: anywhere !important;
+		word-break: break-word !important;
+	}
+}
+
+/* 6.17 手機端：ZIP 確認窗等比例微縮＋選項窗壓高收緊＋搜尋窗微縮 */
+@media (max-width: 720px) {
+	/* 1. ZIP 確認窗（排除選項窗） */
+	.dialog-backdrop:not(.file-dialog):not(.dialog-alert-info):not(:has(input[type="range"])):has(button) .dialog {
+		width: min(80vw, 280px) !important;
+		max-width: calc(100vw - 32px) !important;
+		padding: 12px 14px !important;
+		transform: scale(0.94) !important;
+		transform-origin: center center !important;
+		font-size: 14.5px !important;
+	}
+
+	.dialog-backdrop:not(.file-dialog):not(.dialog-alert-info):not(:has(input[type="range"])):has(button) .dialog :has(> button:nth-child(3)) {
+		display: flex !important;
+		flex-wrap: wrap !important;
+		justify-content: center !important;
+		gap: 8px !important;
+	}
+
+	.dialog-backdrop:not(.file-dialog):not(.dialog-alert-info):not(:has(input[type="range"])):has(button) .dialog :is(button, [role="button"]) {
+		white-space: nowrap !important;
+		font-size: 13px !important;
+		padding: 6px 8px !important;
+		min-width: 0 !important;
+	}
+
+	/* 2. 選項窗：獨立吃自己的寬度與縮放，並消除底部細捲軸軌跡 */
+	.dialog-backdrop:has(input[type="range"]) .dialog {
+		width: min(80vw, 250px) !important;
+		height: auto !important;
+		max-height: calc(100dvh - 80px - env(safe-area-inset-bottom, 0px)) !important;
+		padding: 10px 12px !important;
+		transform: none !important;
+		font-size: 13.5px !important;
+		line-height: 1.15 !important;
+		overflow-x: hidden !important;
+		overflow-y: clip !important;
+		scrollbar-width: none !important;
+	}
+
+	.dialog-backdrop:has(input[type="range"]) .dialog::-webkit-scrollbar {
+		display: none !important;
+		width: 0 !important;
+		height: 0 !important;
+	}
+
+	.dialog-backdrop:has(input[type="range"]) .dialog-content {
+		gap: 5px !important;
+		padding-bottom: 4px !important;
+		overflow: visible !important;
+	}
+
+	.dialog-backdrop:has(input[type="range"]) .dialog-content::-webkit-scrollbar {
+		display: none !important;
+		width: 0 !important;
+		height: 0 !important;
+	}
+
+	.dialog-backdrop:has(input[type="range"]) .dialog-content > * {
+		margin: 0 !important;
+		padding-top: 1px !important;
+		padding-bottom: 1px !important;
+	}
+
+	.dialog-backdrop:has(input[type="range"]) .dialog-content :is(button, select, input:not([type="checkbox"], [type="range"])) {
+		min-height: 30px !important;
+		padding-top: 3px !important;
+		padding-bottom: 3px !important;
+		font-size: 13px !important;
+	}
+
+	/* 3. 搜尋窗：比照手機端微縮手感 */
+	.dialog-backdrop:not(.file-dialog):not(:has(input[type="range"])):has(input:not([type="checkbox"], [type="range"])) .dialog {
+		width: min(74vw, 250px) !important;
+		max-width: calc(100vw - 28px) !important;
+		padding: 12px 14px !important;
+		transform: scale(0.95) !important;
+		transform-origin: center center !important;
+	}
+}
