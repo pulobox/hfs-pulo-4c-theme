@@ -88,4 +88,3 @@ hfs/
             ├── client.js        # Theme switcher, zoom, drag select, context menu, filter bar & mobile guards
             └── style.css        # 4-color glass styles, tile/list layo
 ```
-test updata
