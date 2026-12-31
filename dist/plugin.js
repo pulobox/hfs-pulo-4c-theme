@@ -8,14 +8,12 @@
 
 const fs = require('fs');
 
-exports.version = 1.1
-exports.description = "Fix desktop file menu auto-expansion squeezing right-side info"
-exports.apiRequired = 1
-exports.repo = "pulobox/hfs-pulo-4c-theme"
-exports.frontend_css = "style.css"
-exports.frontend_js = ["client.js"]
-
-exports.changelog = []
+exports.version = '1.0.0';
+exports.description = 'Pulo 4c Theme — 青霧 琥珀 海藍 冷灰 璃窗介面，支援 Ctrl + 滾輪與雙指縮放磁磚/A 4-theme glass interface (Mist, Amber, Deep Teal, Cool Gray) with Ctrl + wheel and pinch zoom.';
+exports.apiRequired = 1;
+exports.repo = 'pulobox/hfs-pulo-4c-theme';
+exports.frontend_css = 'style.css';
+exports.frontend_js = ['client.js'];
 
 const imageFileMask = '*.png|*.ico|*.jpg|*.jpeg|*.gif|*.svg';
 
