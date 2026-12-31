@@ -520,10 +520,11 @@ ul.dir {
 	min-height: var(--media-h) !important;
 	max-height: var(--media-h) !important;
 	margin: 0 !important;
-	padding: 0 !important;
+	padding: 0.18em !important;
 	border-radius: 0 !important;
-	object-fit: cover !important;
+	object-fit: contain !important;
 	object-position: center center !important;
+	background: rgba(0, 0, 0, 0.22) !important;
 }
 
 .tiles-mode ul.dir li:has(img.icon:not(.pulo-custom-folder-icon)):hover,
@@ -2483,10 +2484,11 @@ html[data-pulo-theme="slate"] .list-wrapper:not(.tiles-mode) ul.dir li:not(:hove
 /* 真正的 thumbnails 縮圖：保留適配與圓角，不碰 file-icons */
 .tiles-mode ul.dir li .link-wrapper a > img.pulo-media-thumb:not(.pulo-custom-folder-icon):not(.pulo-exe-icon):not(.pulo-file-icon-thumb) {
 	grid-row: 1 !important;
-	align-self: start !important;
+	align-self: center !important;
 	width: 100% !important;
 	height: var(--media-h) !important;
-	object-fit: cover !important;
+	object-fit: contain !important;
+	background: rgba(0, 0, 0, 0.22) !important;
 	border-radius: var(--tile-radius-inner) !important;
 	clip-path: inset(0 round var(--tile-radius-inner)) !important;
 	transform: none !important;
@@ -2911,19 +2913,6 @@ html[data-pulo-theme="slate"] .pulo-alert-check-box {
 	}
 }
 
-/* 6.16b 桌機端「檔案選單」寬度上限與長檔名折行 */
-@media (min-width: 721px) {
-	.dialog-backdrop.file-dialog .dialog {
-		width: min(54vw, 520px) !important;
-		max-width: 520px !important;
-	}
-
-	.dialog-backdrop.file-dialog .dialog :is(.file-name, .entry-name) {
-		overflow-wrap: anywhere !important;
-		word-break: break-word !important;
-	}
-}
-
 /* 6.17 手機端：ZIP 確認窗等比例微縮＋選項窗壓高收緊＋搜尋窗微縮 */
 @media (max-width: 720px) {
 	/* 1. ZIP 確認窗（排除選項窗） */
@@ -3004,3 +2993,40 @@ html[data-pulo-theme="slate"] .pulo-alert-check-box {
 		transform-origin: center center !important;
 	}
 }
+
+@media (min-width: 721px) {
+	/* 1. 讓按鈕內部的文字/圖示維持橫向排列，禁止單字斷行 */
+	.dialog-backdrop.file-dialog .dialog button:not(.dialog-closer),
+	.dialog-backdrop.file-dialog .dialog [role="button"]:not(.dialog-closer),
+	.dialog-backdrop.file-dialog .dialog a.button {
+		display: inline-flex !important;
+		flex-direction: row !important;
+		align-items: center !important;
+		justify-content: flex-start !important;
+		gap: 8px !important;
+		white-space: nowrap !important;
+		word-break: keep-all !important;
+		overflow-wrap: normal !important;
+		writing-mode: horizontal-tb !important;
+		width: fit-content !important;
+		min-width: max-content !important;
+		flex-shrink: 0 !important;
+	}
+
+	/* 2. 防止按鈕內部 span/label 被壓成 1 個字寬 */
+	.dialog-backdrop.file-dialog .dialog button:not(.dialog-closer) > *,
+	.dialog-backdrop.file-dialog .dialog [role="button"]:not(.dialog-closer) > * {
+		white-space: nowrap !important;
+		word-break: keep-all !important;
+		overflow-wrap: normal !important;
+		flex-shrink: 0 !important;
+	}
+
+	/* 3. 限制左側名稱欄的寬度上限，讓極長檔名在到達邊界前就換行，不再把右欄擠扁 */
+	.dialog-backdrop.file-dialog .dialog :is(.file-name, .entry-name, td, dd) {
+		max-width: 58vw !important;
+		overflow-wrap: anywhere !important;
+		word-break: break-word !important;
+	}
+}
+
