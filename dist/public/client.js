@@ -184,8 +184,10 @@
           dlg.style.setProperty('left', 'auto', 'important');
           dlg.style.setProperty('right', 'auto', 'important');
           dlg.style.setProperty('transform', 'none', 'important');
+          const isFileDialog = backdrop.classList.contains('file-dialog');
           dlg.style.setProperty('max-height', dlgMaxHeight, 'important');
-          dlg.style.setProperty('overflow', 'auto', 'important');
+          dlg.style.setProperty('overflow-x', isFileDialog ? 'visible' : 'auto', 'important');
+          dlg.style.setProperty('overflow-y', 'auto', 'important');
           dlg.style.setProperty('z-index', '2147483647', 'important');
         }
 
