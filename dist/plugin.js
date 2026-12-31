@@ -8,15 +8,16 @@
 
 const fs = require('fs');
 
-exports.version = '1.1.0';
+exports.version = '1.0';
 exports.description = 'Pulo 4c Theme — 青霧 琥珀 海藍 冷灰 璃窗介面，支援 Ctrl + 滾輪與雙指縮放磁磚/A 4-theme glass interface (Mist, Amber, Deep Teal, Cool Gray) with Ctrl + wheel and pinch zoom.';
 exports.apiRequired = 1;
 exports.repo = 'pulobox/hfs-pulo-4c-theme';
 exports.frontend_css = 'style.css';
 exports.frontend_js = ['client.js'];
+
 exports.changelog = [
-    { version: 1.0, message: "- Fix desktop file menu auto-expansion squeezing right-side info" },
-]
+    { "version": 1.1, "message": "- Fix desktop file menu auto-expansion squeezing right-side info" }
+];
 
 const imageFileMask = '*.png|*.ico|*.jpg|*.jpeg|*.gif|*.svg';
 
