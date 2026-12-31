@@ -14,6 +14,9 @@ exports.apiRequired = 1;
 exports.repo = 'pulobox/hfs-pulo-4c-theme';
 exports.frontend_css = 'style.css';
 exports.frontend_js = ['client.js'];
+exports.changelog = [
+    { version: 1.0, message: "- Fix desktop file menu auto-expansion squeezing right-side info" },
+]
 
 const imageFileMask = '*.png|*.ico|*.jpg|*.jpeg|*.gif|*.svg';
 
