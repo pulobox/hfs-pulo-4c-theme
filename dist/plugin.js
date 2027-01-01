@@ -10,7 +10,7 @@ const fs = require('fs');
 
 exports.version = 2.0
 exports.apiRequired = 9.6
-exports.description = 'Pulo 4c Theme — 青霧 琥珀 海藍 冷灰 璃窗介面，支援 Ctrl + 滾輪與雙指縮放磁磚/A 4-theme glass interface (Mist, Amber, Deep Teal, Cool Gray) with Ctrl + wheel and pinch zoom.';
+exports.description = 'Pulo 4c Theme — A 4-theme glass interface (Mist, Amber, Deep Teal, Cool Gray) with Ctrl + wheel and pinch zoom.';
 exports.repo = "pulobox/hfs-pulo-4c-theme"
 exports.frontend_css = 'style.css';
 exports.frontend_js = ['client.js'];
